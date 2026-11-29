@@ -1,4 +1,5 @@
 const Cinema = require('../models/Cinema')
+const Concession = require('../models/Concession')
 const Room = require('../models/Room')
 const Showtime = require('../models/Showtime')
 const User = require('../models/User')
@@ -140,6 +141,7 @@ exports.remove = wrap(async (req, res) => {
   }
   const cinema = await Cinema.findByIdAndDelete(req.params.id)
   if (!cinema) return res.status(404).json(NOT_FOUND)
+  await Concession.updateMany({ availableAt: cinema._id }, { $pull: { availableAt: cinema._id } })
   res.json({ message: 'Đã xóa rạp' })
 })
 
