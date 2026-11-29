@@ -28,6 +28,7 @@ Xây dựng bằng **React + Express + MongoDB**, chạy thật trên Vercel, Re
 **Quản lý rạp (chi nhánh)**
 - Trụ sở tạo tài khoản chi nhánh ở trang Người dùng (tên đăng nhập, email liên hệ, rạp, mật khẩu tạm), đổi rạp, gỡ hoặc cấp lại quyền, đặt lại mật khẩu.
 - Chỉ làm việc với rạp của mình, server chặn ở từng API: tổng quan doanh thu, đơn đặt vé (xem, hủy đơn chưa thanh toán), soát vé, suất chiếu. Hoàn tiền chỉ xem trạng thái. Quét vé rạp khác chỉ báo vé thuộc rạp nào.
+- Bắp nước: đánh dấu từng món còn hay hết ở rạp mình.
 - Phim, banner, mã giảm giá, rạp, phòng, người dùng và hoàn tiền chỉ trụ sở làm được.
 
 **Quản trị trụ sở (admin)**
@@ -36,6 +37,7 @@ Xây dựng bằng **React + Express + MongoDB**, chạy thật trên Vercel, Re
 - Đơn đặt vé: tìm kiếm, lọc, xem lịch sử thanh toán, hủy đơn chưa thanh toán, hủy và hoàn tiền đơn đã thanh toán.
 - Soát vé tại rạp: quét mã QR bằng camera hoặc nhập mã, mỗi vé chỉ vào được một lần.
 - Hoàn tiền: danh sách khoản chưa xong, thử lại, đánh dấu hoàn thủ công.
+- Bắp nước: thêm, sửa, ngừng bán món với một giá chung; xem món còn ở rạp nào. Khách chưa mua được trên web (đang làm).
 - Banner trang chủ: chọn tối đa 8 phim đang chiếu có ảnh ngang, đổi thứ tự, gỡ; phim không còn đủ điều kiện tự ẩn khỏi trang chủ.
 
 Giao diện thiết kế ưu tiên điện thoại (kiểm tra ở 375px) và dùng tốt trên máy tính.
@@ -170,6 +172,7 @@ Tất cả nằm dưới `/api`. Quyền: công khai, đăng nhập, nhân viên
 | Thanh toán | `POST /payments`; `GET /payments/:id`; `GET /payments/vnpay/return`, `/vnpay/ipn` |
 | Quản trị | Nhân viên: `/admin/stats`, `/admin/bookings` (xem, hủy đơn chưa thanh toán), `/admin/tickets/:code` (xem, soát vé). Admin: `/admin/bookings/:id/refund`, `/admin/users`, `/admin/coupons`, `/admin/refunds` |
 | Tài khoản chi nhánh (admin) | `POST /admin/users/managers`, `PATCH /admin/users/:id/manager`, `POST /admin/users/:id/password` |
+| Bắp nước | `GET /admin/concessions` (nhân viên); `POST /admin/concessions`, `PUT /admin/concessions/:id` (admin); `PATCH /admin/concessions/:id/availability` (quản lý rạp, chỉ rạp mình) |
 | Nội bộ | `POST /internal/reminders` (cần `CRON_SECRET`) |
 
 ## Triển khai (Atlas + Render + Vercel)
