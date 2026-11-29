@@ -8,6 +8,7 @@ const staff = require('../controllers/staffController')
 const coupons = require('../controllers/adminCouponController')
 const banners = require('../controllers/bannerController')
 const refundsCtl = require('../controllers/adminRefundController')
+const concessions = require('../controllers/concessionController')
 
 router.use(verifyToken)
 
@@ -18,11 +19,16 @@ router.get('/bookings/:id', isStaff, bookings.getOne)
 router.post('/bookings/:id/cancel', isStaff, bookings.cancel)
 router.get('/tickets/:code', isStaff, tickets.lookup)
 router.post('/tickets/:code/check-in', isStaff, tickets.checkIn)
+router.get('/concessions', isStaff, concessions.list)
+router.patch('/concessions/:id/availability', isStaff, concessions.setAvailability)
 
 // Mọi route khai báo DƯỚI dòng này chỉ dành cho trụ sở
 router.use(isAdmin)
 
 router.post('/bookings/:id/refund', bookings.refund)
+
+router.post('/concessions', concessions.create)
+router.put('/concessions/:id', concessions.update)
 
 router.get('/refunds', refundsCtl.list)
 router.post('/refunds/:id/retry', refundsCtl.retry)

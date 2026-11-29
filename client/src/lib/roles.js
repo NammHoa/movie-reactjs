@@ -12,6 +12,7 @@ const ADMIN_LINKS = [
   { to: '/admin/banners', label: 'Banner' },
   { to: '/admin/cinemas', label: 'Rạp & phòng chiếu' },
   { to: '/admin/showtimes', label: 'Suất chiếu', manager: true },
+  { to: '/admin/concessions', label: 'Bắp nước', manager: true },
   { to: '/admin/coupons', label: 'Mã giảm giá' },
 ]
 

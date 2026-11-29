@@ -6,9 +6,9 @@ test('nhân viên là trụ sở và quản lý rạp', () => {
   assert.deepEqual([{ role: 'admin' }, { role: 'manager' }, { role: 'user' }, null].map(isStaff), [true, true, false, false])
 })
 
-test('quản lý rạp chỉ thấy 4 mục, trụ sở thấy đủ 10', () => {
-  assert.deepEqual(adminLinks('manager').map((l) => l.to), ['/admin', '/admin/bookings', '/admin/checkin', '/admin/showtimes'])
-  assert.equal(adminLinks('admin').length, 10)
+test('quản lý rạp thấy 5 mục, trụ sở thấy đủ 11', () => {
+  assert.deepEqual(adminLinks('manager').map((l) => l.to), ['/admin', '/admin/bookings', '/admin/checkin', '/admin/showtimes', '/admin/concessions'])
+  assert.equal(adminLinks('admin').length, 11)
   assert.deepEqual(adminLinks('user'), [])
 })
 

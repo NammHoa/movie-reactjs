@@ -15,6 +15,7 @@ import Cinemas from './pages/admin/Cinemas'
 import Showtimes from './pages/admin/Showtimes'
 import Coupons from './pages/admin/Coupons'
 import Banners from './pages/admin/Banners'
+import Concessions from './pages/admin/Concessions'
 import Refunds from './pages/admin/Refunds'
 import MovieDetail from './pages/user/MovieDetail'
 import CinemaList from './pages/user/Cinemas'
@@ -100,6 +101,7 @@ export default function App() {
           <Route path="bookings" element={<Bookings />} />
           <Route path="checkin" element={<Checkin />} />
           <Route path="showtimes" element={<Showtimes />} />
+          <Route path="concessions" element={<Concessions />} />
           <Route path="users" element={<HqRoute><Users /></HqRoute>} />
           <Route path="movies" element={<HqRoute><Movies /></HqRoute>} />
           <Route path="cinemas" element={<HqRoute><Cinemas /></HqRoute>} />
