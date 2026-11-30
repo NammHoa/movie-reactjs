@@ -27,15 +27,67 @@ function Detail({ label, children }) {
   )
 }
 
-function ResultCard({ ticket, onCheckIn, onNext, busy, error }) {
-  const { result, booking, code } = ticket
-  const banner = BANNERS[result.status] ?? BANNERS.notfound
+// Banner nói về việc vào rạp. Hai trường hợp liên quan bắp nước cần câu khác, để quầy không tưởng là vé bị từ chối
+function bannerFor(result, pickup) {
+  if (pickup?.status === 'delivered_now') {
+    return { cls: 'bg-green-600', icon: '✓', title: 'ĐÃ GIAO BẮP NƯỚC', message: pickup.message }
+  }
+  if (result.status === 'used' && pickup?.status === 'ready') {
+    return { cls: 'bg-amber-500', icon: '!', title: 'ĐÃ VÀO RẠP, CÒN BẮP NƯỚC', message: 'Vé đã dùng để vào rạp. Bắp nước chưa được giao.' }
+  }
+  return { ...(BANNERS[result.status] ?? BANNERS.notfound), message: result.message }
+}
+
+const PICKUP_BADGES = {
+  ready: { label: 'Chờ giao', cls: 'bg-amber-100 text-amber-800' },
+  delivered_now: { label: 'Vừa giao', cls: 'bg-green-100 text-green-700' },
+  delivered: { label: 'Đã giao', cls: 'bg-gray-200 text-gray-600' },
+}
+const NOT_NOW = { label: 'Chưa giao được', cls: 'bg-gray-200 text-gray-600' }
+
+// Khối giao bắp nước, tách hẳn khỏi việc cho vào rạp
+function Pickup({ booking, pickup, onDeliver, busy }) {
+  const badge = PICKUP_BADGES[pickup.status] ?? NOT_NOW
+  return (
+    <section aria-label="Bắp nước" className="rounded-lg border-2 border-amber-200 p-3">
+      <div className="flex items-center justify-between gap-2">
+        <h3 className="font-bold">🍿 Bắp nước</h3>
+        <span className={`rounded px-2 py-0.5 text-xs font-semibold ${badge.cls}`}>{badge.label}</span>
+      </div>
+      <ul className="mt-2 space-y-1">
+        {booking.items.map((item) => (
+          <li key={item.concession} className="flex justify-between gap-3 text-base">
+            <span className="min-w-0 break-words">{item.name}</span>
+            <span className="shrink-0 font-bold">× {item.quantity}</span>
+          </li>
+        ))}
+      </ul>
+      {booking.concessionsDeliveredAt && (
+        <p className="mt-2 text-sm text-gray-600">
+          Đã giao lúc <b>{formatDateTime(booking.concessionsDeliveredAt)}</b>
+          {booking.concessionsDeliveredBy?.name ? <> bởi <b>{booking.concessionsDeliveredBy.name}</b></> : null}
+        </p>
+      )}
+      {!PICKUP_BADGES[pickup.status] && <p className="mt-2 text-sm text-gray-600">{pickup.message}</p>}
+      {pickup.status === 'ready' && (
+        <button onClick={onDeliver} disabled={busy} className="mt-3 h-12 w-full rounded-lg bg-amber-500 text-base font-bold text-white hover:bg-amber-600 disabled:opacity-60">
+          {busy ? 'Đang xác nhận...' : 'Xác nhận đã giao'}
+        </button>
+      )}
+    </section>
+  )
+}
+
+function ResultCard({ ticket, onCheckIn, onDeliver, onNext, busy, error }) {
+  const { result, booking, code, pickup } = ticket
+  const banner = bannerFor(result, pickup)
+  const pending = result.status === 'valid' || pickup?.status === 'ready' // còn việc phải làm với vé này
   return (
     <div className="overflow-hidden rounded-lg bg-white shadow">
       <div className={`${banner.cls} px-5 py-6 text-center text-white`}>
         <p className="text-4xl font-bold">{banner.icon}</p>
         <h2 className="mt-1 text-xl font-extrabold tracking-wide">{banner.title}</h2>
-        <p className="mt-1 text-sm opacity-90">{result.message}</p>
+        <p className="mt-1 text-sm opacity-90">{banner.message}</p>
       </div>
 
       <div className="space-y-4 p-5">
@@ -71,7 +123,8 @@ function ResultCard({ ticket, onCheckIn, onNext, busy, error }) {
             {busy ? 'Đang xác nhận...' : 'Xác nhận vào rạp'}
           </button>
         )}
-        <button onClick={onNext} className={`h-12 w-full rounded-lg font-bold ${result.status === 'valid' ? 'border border-gray-300 text-gray-700 hover:bg-gray-50' : 'bg-[#231f20] text-[#e3d9a5] hover:bg-black'}`}>
+        {booking && pickup && <Pickup booking={booking} pickup={pickup} onDeliver={onDeliver} busy={busy} />}
+        <button onClick={onNext} className={`h-12 w-full rounded-lg font-bold ${pending ? 'border border-gray-300 text-gray-700 hover:bg-gray-50' : 'bg-[#231f20] text-[#e3d9a5] hover:bg-black'}`}>
           Kiểm tra vé khác
         </button>
       </div>
@@ -158,20 +211,24 @@ export default function Checkin() {
     else setScanError('Không đọc được mã QR trong ảnh này. Hãy chụp lại gần và rõ hơn, hoặc nhập mã.')
   }
 
-  const checkIn = async () => {
+  // Dùng cho cả vào rạp và giao bắp nước: server luôn trả tình trạng mới nhất của vé
+  const sendTicketAction = async (action, fallback) => {
     setBusy(true)
     setError('')
     try {
-      const { data } = await api.post(`/admin/tickets/${encodeURIComponent(ticket.code)}/check-in`)
+      const { data } = await api.post(`/admin/tickets/${encodeURIComponent(ticket.code)}/${action}`)
       setTicket({ code: ticket.code, ...data })
     } catch (err) {
-      // 409: vé vừa bị người khác quét hoặc không còn hợp lệ, server trả luôn thông tin mới nhất
+      // 409: vé vừa bị người khác xử lý hoặc không còn hợp lệ, server trả luôn thông tin mới nhất
       if (err.response?.status === 409 && err.response.data?.result) setTicket({ code: ticket.code, ...err.response.data })
-      else setError(errorMessage(err, 'Không thể xác nhận vé'))
+      else setError(errorMessage(err, fallback))
     } finally {
       setBusy(false)
     }
   }
+
+  const checkIn = () => sendTicketAction('check-in', 'Không thể xác nhận vé')
+  const deliver = () => sendTicketAction('concessions', 'Không thể xác nhận giao món')
 
   const next = () => {
     setTicket(null)
@@ -184,7 +241,7 @@ export default function Checkin() {
       <PageHeader title="Kiểm tra vé" />
 
       {ticket ? (
-        <ResultCard ticket={ticket} onCheckIn={checkIn} onNext={next} busy={busy} error={error} />
+        <ResultCard ticket={ticket} onCheckIn={checkIn} onDeliver={deliver} onNext={next} busy={busy} error={error} />
       ) : (
         <div className="space-y-5">
           <section className="rounded-lg bg-white p-4 shadow-sm sm:p-5">

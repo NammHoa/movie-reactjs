@@ -25,7 +25,13 @@ const intParam = (v, fallback, min, max) => {
   return n >= min && n <= max ? n : null
 }
 
-const present = ({ couponHeld: _held, ...booking }) => ({ ...booking, subtotal: booking.subtotal ?? booking.totalPrice, canCancel: booking.paymentStatus === 'pending' })
+const present = ({ couponHeld: _held, ...booking }) => ({
+  ...booking,
+  subtotal: booking.subtotal ?? booking.totalPrice,
+  items: booking.items ?? [], // đơn tạo trước khi bán bắp nước (đọc dạng lean nên không có giá trị mặc định)
+  concessionsTotal: booking.concessionsTotal ?? 0,
+  canCancel: booking.paymentStatus === 'pending',
+})
 
 // GET /api/admin/bookings?status=paid&q=ABC&page=1&limit=20
 // q tìm theo mã đơn (đầu mã) hoặc theo tên / email / số điện thoại của người đặt.

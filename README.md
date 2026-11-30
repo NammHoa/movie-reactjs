@@ -19,7 +19,8 @@ Xây dựng bằng **React + Express + MongoDB**, chạy thật trên Vercel, Re
 - Chọn theo rạp: danh sách rạp theo thành phố, lịch chiếu từng ngày, số ghế còn trống của mỗi suất.
 - Đánh giá và nhận xét phim (chỉ người đã xem, một đánh giá mỗi phim), điểm trung bình trên thẻ phim.
 - Đặt vé: sơ đồ ghế theo thời gian thực, tối đa 8 ghế mỗi đơn, giữ ghế 10 phút để thanh toán.
-- Mã giảm giá (phần trăm hoặc số tiền cố định) với báo giá tức thì.
+- Mã giảm giá (phần trăm hoặc số tiền cố định) với báo giá tức thì; chỉ giảm tiền vé.
+- Mua bắp nước kèm vé (tối đa 8 phần mỗi món), chỉ gồm món rạp đó đang còn; một lần thanh toán, một mã QR để vào rạp và nhận món.
 - Thanh toán VNPay, trang kết quả giải thích rõ lý do khi giao dịch không thành công.
 - Vé điện tử có mã QR, email vé tự gửi sau khi thanh toán, nhắc giờ chiếu trước suất chiếu vài giờ (tắt được trong Hồ sơ).
 - Tự hủy vé đã thanh toán trước giờ chiếu và nhận hoàn tiền; theo dõi trạng thái hoàn tiền.
@@ -28,7 +29,7 @@ Xây dựng bằng **React + Express + MongoDB**, chạy thật trên Vercel, Re
 **Quản lý rạp (chi nhánh)**
 - Trụ sở tạo tài khoản chi nhánh ở trang Người dùng (tên đăng nhập, email liên hệ, rạp, mật khẩu tạm), đổi rạp, gỡ hoặc cấp lại quyền, đặt lại mật khẩu.
 - Chỉ làm việc với rạp của mình, server chặn ở từng API: tổng quan doanh thu, đơn đặt vé (xem, hủy đơn chưa thanh toán), soát vé, suất chiếu. Hoàn tiền chỉ xem trạng thái. Quét vé rạp khác chỉ báo vé thuộc rạp nào.
-- Bắp nước: đánh dấu từng món còn hay hết ở rạp mình.
+- Bắp nước: đánh dấu từng món còn hay hết ở rạp mình; xác nhận giao món ở trang Soát vé, tách riêng với vào rạp.
 - Phim, banner, mã giảm giá, rạp, phòng, người dùng và hoàn tiền chỉ trụ sở làm được.
 
 **Quản trị trụ sở (admin)**
@@ -37,7 +38,7 @@ Xây dựng bằng **React + Express + MongoDB**, chạy thật trên Vercel, Re
 - Đơn đặt vé: tìm kiếm, lọc, xem lịch sử thanh toán, hủy đơn chưa thanh toán, hủy và hoàn tiền đơn đã thanh toán.
 - Soát vé tại rạp: quét mã QR bằng camera hoặc nhập mã, mỗi vé chỉ vào được một lần.
 - Hoàn tiền: danh sách khoản chưa xong, thử lại, đánh dấu hoàn thủ công.
-- Bắp nước: thêm, sửa, ngừng bán món với một giá chung; xem món còn ở rạp nào. Khách chưa mua được trên web (đang làm).
+- Bắp nước: thêm, sửa, ngừng bán món với một giá chung; xem món còn ở rạp nào. Đơn đã vào rạp hoặc đã nhận món thì không hoàn tiền; Tổng quan ghi rõ doanh thu bắp nước, "Phim bán chạy" chỉ tính tiền vé.
 - Banner trang chủ: chọn tối đa 8 phim đang chiếu có ảnh ngang, đổi thứ tự, gỡ; phim không còn đủ điều kiện tự ẩn khỏi trang chủ.
 
 Giao diện thiết kế ưu tiên điện thoại (kiểm tra ở 375px) và dùng tốt trên máy tính.
@@ -172,7 +173,7 @@ Tất cả nằm dưới `/api`. Quyền: công khai, đăng nhập, nhân viên
 | Thanh toán | `POST /payments`; `GET /payments/:id`; `GET /payments/vnpay/return`, `/vnpay/ipn` |
 | Quản trị | Nhân viên: `/admin/stats`, `/admin/bookings` (xem, hủy đơn chưa thanh toán), `/admin/tickets/:code` (xem, soát vé). Admin: `/admin/bookings/:id/refund`, `/admin/users`, `/admin/coupons`, `/admin/refunds` |
 | Tài khoản chi nhánh (admin) | `POST /admin/users/managers`, `PATCH /admin/users/:id/manager`, `POST /admin/users/:id/password` |
-| Bắp nước | `GET /admin/concessions` (nhân viên); `POST /admin/concessions`, `PUT /admin/concessions/:id` (admin); `PATCH /admin/concessions/:id/availability` (quản lý rạp, chỉ rạp mình) |
+| Bắp nước | `GET /concessions?cinema=` (công khai); `POST /admin/tickets/:code/concessions` (nhân viên, giao món); `GET /admin/concessions` (nhân viên); `POST /admin/concessions`, `PUT /admin/concessions/:id` (admin); `PATCH /admin/concessions/:id/availability` (quản lý rạp, chỉ rạp mình) |
 | Nội bộ | `POST /internal/reminders` (cần `CRON_SECRET`) |
 
 ## Triển khai (Atlas + Render + Vercel)
