@@ -37,16 +37,21 @@ function buildContent(booking) {
   const seats = booking.seats.join(', ')
   const link = `${clientUrl()}/tickets/${booking._id}`
 
+  const items = booking.items ?? []
+  const discounted = booking.discount > 0
+
   const rows = [
     ['Phim', movie],
     ['Rạp', place],
     ...(cinema?.address ? [['Địa chỉ', cinema.address]] : []),
     ['Suất chiếu', when],
     ['Ghế', seats],
-    ...(booking.discount > 0
+    ...(discounted || items.length ? [['Tiền vé', price(booking.subtotal ?? booking.totalPrice)]] : []),
+    ...(discounted ? [['Giảm giá', `−${price(booking.discount)} (${booking.couponCode})`]] : []),
+    ...(items.length
       ? [
-          ['Tiền vé', price(booking.subtotal ?? booking.totalPrice)],
-          ['Giảm giá', `−${price(booking.discount)} (${booking.couponCode})`],
+          ['Bắp nước', items.map((i) => `${i.name} × ${i.quantity}`).join(', ')],
+          ['Tiền bắp nước', price(booking.concessionsTotal)],
         ]
       : []),
     ['Tổng tiền', price(booking.totalPrice)],

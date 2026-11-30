@@ -66,6 +66,14 @@ exports.list = wrap(async (req, res) => {
   res.json(items.map(forHeadOffice))
 })
 
+// GET /api/concessions?cinema=<id> (công khai): món khách mua được ở rạp đó
+exports.publicList = wrap(async (req, res) => {
+  const { cinema } = req.query
+  if (!isId(cinema)) return res.status(400).json({ message: 'Rạp không hợp lệ' })
+  const items = await Concession.find({ active: true, availableAt: cinema }).sort({ name: 1 }).lean()
+  res.json(items.map(fields))
+})
+
 // POST /api/admin/concessions (trụ sở). Món mới luôn đang bán và hết ở mọi rạp.
 exports.create = wrap(async (req, res) => {
   const { data, error } = clean(req.body ?? {})

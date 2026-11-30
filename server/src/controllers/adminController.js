@@ -44,6 +44,7 @@ exports.stats = wrap(async (req, res) => {
         $group: {
           _id: { $dateToString: { format: '%Y-%m-%d', date: '$paidAt', timezone: VN_TZ } },
           revenue: { $sum: '$totalPrice' },
+          concessions: { $sum: { $ifNull: ['$concessionsTotal', 0] } },
           tickets: { $sum: { $size: '$seats' } },
           bookings: { $sum: 1 },
         },
@@ -51,7 +52,14 @@ exports.stats = wrap(async (req, res) => {
     ]),
     Booking.aggregate([
       { $match: paidInRange },
-      { $group: { _id: '$showtime', tickets: { $sum: { $size: '$seats' } }, revenue: { $sum: '$totalPrice' } } },
+      // Doanh thu theo phim chỉ tính tiền vé (đã trừ giảm giá), không tính bắp nước
+      {
+        $group: {
+          _id: '$showtime',
+          tickets: { $sum: { $size: '$seats' } },
+          revenue: { $sum: { $subtract: ['$totalPrice', { $ifNull: ['$concessionsTotal', 0] }] } },
+        },
+      },
       { $lookup: { from: Showtime.collection.name, localField: '_id', foreignField: '_id', as: 'showtime' } },
       { $unwind: '$showtime' },
       { $group: { _id: '$showtime.movie', tickets: { $sum: '$tickets' }, revenue: { $sum: '$revenue' } } },
@@ -93,6 +101,7 @@ exports.stats = wrap(async (req, res) => {
       revenue: daily.reduce((sum, d) => sum + d.revenue, 0),
       tickets: daily.reduce((sum, d) => sum + d.tickets, 0),
       paidBookings: daily.reduce((sum, d) => sum + d.bookings, 0),
+      concessionsRevenue: dailyRows.reduce((sum, r) => sum + r.concessions, 0), // đã nằm trong revenue
     },
     daily,
     topMovies,

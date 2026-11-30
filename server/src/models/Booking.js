@@ -1,5 +1,16 @@
 const mongoose = require('mongoose')
 
+// Bắp nước mua kèm: chụp lại tên và giá lúc mua, sửa món sau này không đổi đơn cũ
+const itemSchema = new mongoose.Schema(
+  {
+    concession: { type: mongoose.Schema.Types.ObjectId, ref: 'Concession', required: true },
+    name: { type: String, required: true },
+    unitPrice: { type: Number, required: true },
+    quantity: { type: Number, required: true },
+  },
+  { _id: false },
+)
+
 const bookingSchema = new mongoose.Schema(
   {
     code: { type: String, required: true, unique: true },
@@ -9,7 +20,12 @@ const bookingSchema = new mongoose.Schema(
     pricePerSeat: { type: Number, required: true },
     subtotal: Number, // tiền vé trước giảm giá; đơn cũ không có trường này thì coi như bằng totalPrice
     discount: { type: Number, default: 0 },
-    totalPrice: { type: Number, required: true }, // số tiền khách phải trả (đã trừ giảm giá), cũng là số tiền gửi sang cổng thanh toán
+    // số tiền khách phải trả = subtotal - discount + concessionsTotal, cũng là số tiền gửi sang cổng thanh toán
+    totalPrice: { type: Number, required: true },
+    items: { type: [itemSchema], default: [] }, // bắp nước mua kèm; đơn cũ không có trường này
+    concessionsTotal: { type: Number, default: 0 }, // mã giảm giá không áp dụng cho phần này
+    concessionsDeliveredAt: Date, // lúc nhân viên giao bắp nước; ghi riêng với vào rạp
+    concessionsDeliveredBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
     coupon: { type: mongoose.Schema.Types.ObjectId, ref: 'Coupon' },
     couponCode: String, // lưu lại để vẫn hiển thị đúng dù mã sau này bị sửa
     couponHeld: Boolean, // true khi đơn đang giữ một lượt dùng mã (đơn chờ thanh toán hoặc đã thanh toán)

@@ -155,7 +155,7 @@ test('hoàn tiền: quản lý chỉ thấy bản tóm tắt', async () => {
 
 test('tổng quan: chỉ số liệu rạp mình', async () => {
   const { json } = await get(manager, '/admin/stats?days=7')
-  assert.deepEqual(json.summary, { revenue: 180000, tickets: 2, paidBookings: 1 })
+  assert.deepEqual(json.summary, { revenue: 180000, tickets: 2, paidBookings: 1, concessionsRevenue: 0 })
   assert.equal(json.status.paid, 1)
   assert.equal(json.status.pending, 1)
   assert.deepEqual(json.topMovies.map((m) => [m.tickets, m.revenue]), [[2, 180000]])

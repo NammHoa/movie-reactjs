@@ -9,6 +9,7 @@ const { sendTicketEmail } = require('../services/ticketEmail')
 const coupons = require('../services/coupons')
 const refunds = require('../services/refunds')
 const Refund = require('../models/Refund')
+const { parseItems, priceItems } = require('../services/concessionOrder')
 
 const MAX_SEATS_PER_BOOKING = 8
 const MAX_ACTIVE_HOLDS = 5
@@ -31,6 +32,7 @@ const POPULATE = {
 const present = (booking) => {
   const obj = booking.toObject()
   delete obj.checkedInBy // khách chỉ cần biết vé đã dùng lúc nào, không cần mã nội bộ của nhân viên soát vé
+  delete obj.concessionsDeliveredBy
   delete obj.coupon // chỉ để đối chiếu nội bộ, khách cần thấy couponCode
   delete obj.couponHeld
   obj.subtotal ??= obj.totalPrice // đơn tạo trước khi có mã giảm giá
@@ -78,13 +80,15 @@ exports.quote = wrap(async (req, res) => {
   res.json({ subtotal, discount, total: subtotal - discount, coupon: { code: coupon.code, type: coupon.type, value: coupon.value } })
 })
 
-// POST /api/bookings   { showtime, seats: ["A1","A2"], coupon?: "CODE" }
+// POST /api/bookings   { showtime, seats: ["A1","A2"], coupon?: "CODE", items?: [{ id, quantity }] }
 exports.create = wrap(async (req, res) => {
   if (!isId(req.body.showtime)) return res.status(400).json({ message: 'Suất chiếu không hợp lệ' })
   const { seats, error } = parseSeats(req.body.seats)
   if (error) return res.status(400).json({ message: error })
+  const parsed = parseItems(req.body.items)
+  if (parsed.error) return res.status(400).json({ message: parsed.error })
 
-  const showtime = await Showtime.findById(req.body.showtime).populate('room', 'rows seatsPerRow')
+  const showtime = await Showtime.findById(req.body.showtime).populate('room', 'rows seatsPerRow cinema')
   if (!showtime || !showtime.room) return res.status(404).json({ message: 'Suất chiếu không tồn tại' })
   if (showtime.startTime <= new Date()) {
     return res.status(400).json({ message: 'Suất chiếu đã bắt đầu, không thể đặt vé' })
@@ -103,8 +107,14 @@ exports.create = wrap(async (req, res) => {
     })
   }
 
+  // Món hết thì dừng ngay ở đây: chưa giữ ghế, chưa tính lượt mã
+  const concessions = await priceItems(parsed.items, showtime.room.cinema)
+  if (concessions.error) {
+    return res.status(409).json({ message: concessions.error, field: 'items', unavailable: concessions.unavailable })
+  }
+
   // Kiểm tra mã trước khi giữ ghế, để mã sai không làm ghế bị giữ rồi nhả lại một cách vô ích
-  const subtotal = showtime.price * seats.length
+  const subtotal = showtime.price * seats.length // chỉ tiền vé: mã giảm giá tính trên số này
   let applied = null
   if (hasCoupon(req.body.coupon)) {
     applied = await coupons.evaluate(req.body.coupon, req.user.id, subtotal)
@@ -150,7 +160,9 @@ exports.create = wrap(async (req, res) => {
           pricePerSeat: showtime.price,
           subtotal,
           discount: applied?.discount ?? 0,
-          totalPrice: subtotal - (applied?.discount ?? 0),
+          items: concessions.lines,
+          concessionsTotal: concessions.total,
+          totalPrice: subtotal - (applied?.discount ?? 0) + concessions.total,
           ...(applied && { coupon: applied.coupon._id, couponCode: applied.coupon.code, couponHeld: true }),
           expiresAt: newExpiry(),
         })

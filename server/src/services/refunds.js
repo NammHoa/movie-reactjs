@@ -15,7 +15,7 @@ const refundDeadline = (showtime) => (showtime?.startTime ? new Date(new Date(sh
 // Vé này có đang đủ điều kiện để KHÁCH tự hủy và hoàn tiền không
 const userCanRefund = (booking, now = new Date()) => {
   const deadline = refundDeadline(booking.showtime)
-  return booking.paymentStatus === 'paid' && !booking.checkedInAt && !!deadline && deadline > now
+  return booking.paymentStatus === 'paid' && !booking.checkedInAt && !booking.concessionsDeliveredAt && !!deadline && deadline > now
 }
 
 // Lý do vé không hoàn tiền được (hoặc null nếu được). admin = true bỏ qua hạn hủy của khách.
@@ -33,6 +33,7 @@ function blockReason(booking, { admin = false, now = new Date() } = {}) {
       return 'Vé này đã được hoàn tiền'
   }
   if (booking.checkedInAt) return 'Vé đã được sử dụng, không thể hoàn tiền'
+  if (booking.concessionsDeliveredAt) return 'Bắp nước của vé này đã được nhận, không thể hoàn tiền'
   if (admin) return null
   const showtime = booking.showtime
   if (!showtime) return 'Suất chiếu không còn tồn tại, vui lòng liên hệ rạp'
@@ -124,10 +125,10 @@ async function requestRefund(booking, actor, ip) {
   const payment = await Payment.findOne({ booking: booking._id, status: 'success' })
   if (!payment) return { error: { status: 409, message: 'Không tìm thấy giao dịch thanh toán của vé này, vui lòng liên hệ rạp' } }
 
-  // Giành vé bằng MỘT lệnh nguyên tử, cùng cách với soát vé (cần checkedInAt trống) và thanh toán:
-  // một vé chỉ có thể hoặc được hoàn tiền hoặc được vào rạp, không bao giờ cả hai.
+  // Giành vé bằng MỘT lệnh nguyên tử, cùng cách với soát vé, giao bắp nước và thanh toán:
+  // một vé chỉ có thể hoặc được hoàn tiền hoặc được dùng (vào rạp, nhận món), không bao giờ cả hai.
   const claimed = await Booking.findOneAndUpdate(
-    { _id: booking._id, paymentStatus: 'paid', checkedInAt: null },
+    { _id: booking._id, paymentStatus: 'paid', checkedInAt: null, concessionsDeliveredAt: null },
     { paymentStatus: 'refunding', cancelledAt: new Date(), cancelledBy: actor.id },
     { returnDocument: 'after' },
   )

@@ -19,6 +19,7 @@ router.get('/bookings/:id', isStaff, bookings.getOne)
 router.post('/bookings/:id/cancel', isStaff, bookings.cancel)
 router.get('/tickets/:code', isStaff, tickets.lookup)
 router.post('/tickets/:code/check-in', isStaff, tickets.checkIn)
+router.post('/tickets/:code/concessions', isStaff, tickets.deliverConcessions)
 router.get('/concessions', isStaff, concessions.list)
 router.patch('/concessions/:id/availability', isStaff, concessions.setAvailability)
 
