@@ -3,8 +3,10 @@ import { Link } from 'react-router-dom'
 import api from '../../api/axios'
 import Countdown from '../../components/Countdown'
 import { Poster } from '../../components/MovieCard'
+import OrderItems from '../../components/OrderItems'
 import PayButton from '../../components/PayButton'
 import RefundButton, { RefundInfo } from '../../components/RefundButton'
+import { hasPendingPickup } from '../../lib/concessions'
 import { errorMessage } from '../../lib/errors'
 import { formatDateTime, formatPrice } from '../../lib/movie'
 
@@ -22,7 +24,11 @@ function statusOf(b, now) {
   if (b.paymentStatus === 'refunding') return { label: 'Đang hoàn tiền', cls: 'bg-amber-100 text-amber-700' }
   if (b.paymentStatus === 'refunded') return { label: 'Đã hoàn tiền', cls: 'bg-gray-200 text-gray-600' }
   if (b.paymentStatus === 'paid') {
-    if (b.checkedInAt) return { label: 'Đã sử dụng', cls: 'bg-gray-200 text-gray-600' }
+    if (b.checkedInAt) {
+      return hasPendingPickup(b, now)
+        ? { label: 'Chờ nhận bắp nước', cls: 'bg-amber-100 text-amber-700' }
+        : { label: 'Đã sử dụng', cls: 'bg-gray-200 text-gray-600' }
+    }
     // Đã trả tiền nhưng không đến xem: suất đã kết thúc thì vé không còn dùng được
     if (b.showtime && new Date(b.showtime.endTime).getTime() <= now) return { label: 'Đã hết hạn', cls: 'bg-gray-200 text-gray-600' }
     return { label: 'Đã thanh toán', cls: 'bg-green-100 text-green-700' }
@@ -34,10 +40,14 @@ function statusOf(b, now) {
   return { label: 'Chờ thanh toán', cls: 'bg-amber-100 text-amber-700' }
 }
 
-// Vé đã quét ở cửa rạp thì thuộc về lịch sử
+// Vé đã quét ở cửa rạp thì thuộc về lịch sử, trừ khi còn bắp nước chờ nhận (khách vẫn cần mã QR)
 const CLOSED = ['cancelled', 'refunding', 'refunded']
 const isUpcoming = (b, now) =>
-  !CLOSED.includes(b.paymentStatus) && !b.checkedInAt && !isLapsed(b, now) && !!b.showtime && new Date(b.showtime.endTime).getTime() > now
+  !CLOSED.includes(b.paymentStatus) &&
+  (!b.checkedInAt || hasPendingPickup(b, now)) &&
+  !isLapsed(b, now) &&
+  !!b.showtime &&
+  new Date(b.showtime.endTime).getTime() > now
 
 function TicketCard({ booking, now, onCancel, onExpire, onRefunded, busy }) {
   const { showtime } = booking
@@ -60,12 +70,7 @@ function TicketCard({ booking, now, onCancel, onExpire, onRefunded, busy }) {
         <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
           <dt className="text-gray-500">Ghế</dt>
           <dd className="font-semibold">{booking.seats.join(', ')}</dd>
-          {booking.discount > 0 && (
-            <>
-              <dt className="text-gray-500">Giảm giá</dt>
-              <dd className="text-green-700">−{formatPrice(booking.discount)} <span className="font-mono text-xs">({booking.couponCode})</span></dd>
-            </>
-          )}
+          <OrderItems booking={booking} />
           <dt className="text-gray-500">Tổng tiền</dt>
           <dd className="font-bold text-brand">{formatPrice(booking.totalPrice)}</dd>
           <dt className="text-gray-500">Mã vé</dt>

@@ -13,6 +13,13 @@ export default function RefundButton({ booking, now, onDone }) {
   const ended = !booking.showtime || new Date(booking.showtime.endTime).getTime() <= now
   if (ended) return null
 
+  if (booking.concessionsDeliveredAt) {
+    return <p className="text-xs text-gray-500">Bạn đã nhận bắp nước nên không hủy được vé này. Cần hỗ trợ, vui lòng liên hệ rạp.</p>
+  }
+
+  const withItems = (booking.items?.length ?? 0) > 0
+  const amount = `${formatPrice(booking.totalPrice)}${withItems ? ' (gồm cả bắp nước)' : ''}`
+
   if (!booking.canRefund) {
     return (
       <p className="text-xs text-gray-500">
@@ -23,7 +30,7 @@ export default function RefundButton({ booking, now, onDone }) {
 
   const refund = async () => {
     const title = booking.showtime?.movie?.title ?? 'phim này'
-    const message = `Hủy vé "${title}" (ghế ${booking.seats.join(', ')})?\n\nBạn sẽ được hoàn ${formatPrice(booking.totalPrice)} về phương thức đã thanh toán. Ghế được trả lại và vé không dùng được nữa. Thao tác này không thể hoàn tác.`
+    const message = `Hủy vé "${title}" (ghế ${booking.seats.join(', ')})?\n\nBạn sẽ được hoàn ${amount} về phương thức đã thanh toán. Ghế được trả lại và vé không dùng được nữa. Thao tác này không thể hoàn tác.`
     if (!window.confirm(message)) return
     setBusy(true)
     setError('')
@@ -47,7 +54,7 @@ export default function RefundButton({ booking, now, onDone }) {
       >
         {busy ? 'Đang hủy...' : 'Hủy vé & hoàn tiền'}
       </button>
-      <p className="mt-1 text-xs text-gray-500">Hủy được đến {formatDateTime(booking.refundDeadline)}, hoàn {formatPrice(booking.totalPrice)}.</p>
+      <p className="mt-1 text-xs text-gray-500">Hủy được đến {formatDateTime(booking.refundDeadline)}, hoàn {amount}.</p>
     </div>
   )
 }

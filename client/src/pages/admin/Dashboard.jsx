@@ -203,7 +203,11 @@ export default function Dashboard() {
       {data && (
         <div className={`space-y-4 transition-opacity ${loading ? 'opacity-60' : ''}`}>
           <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-            <StatCard label="Doanh thu" value={formatPrice(data.summary.revenue)} hint={`${days} ngày gần nhất`} />
+            <StatCard
+              label="Doanh thu"
+              value={formatPrice(data.summary.revenue)}
+              hint={`${days} ngày gần nhất${data.summary.concessionsRevenue > 0 ? ` · gồm bắp nước ${formatPrice(data.summary.concessionsRevenue)}` : ''}`}
+            />
             <StatCard label="Vé đã bán" value={number(data.summary.tickets)} hint={`${days} ngày gần nhất`} />
             <StatCard label="Đơn đã thanh toán" value={number(data.summary.paidBookings)} hint={`${days} ngày gần nhất`} />
             <StatCard label="Chờ thanh toán" value={number(data.status.pending)} hint="Hiện tại" />

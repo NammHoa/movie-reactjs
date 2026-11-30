@@ -1,4 +1,5 @@
 import { formatDateTime, formatPrice } from '../lib/movie'
+import OrderItems from './OrderItems'
 
 export default function BookingSummary({ booking }) {
   const { showtime } = booking
@@ -15,14 +16,7 @@ export default function BookingSummary({ booking }) {
       <dd className="font-semibold">{booking.seats.join(', ')}</dd>
       <dt className="text-gray-500">Mã đặt vé</dt>
       <dd className="font-mono tracking-widest">{booking.code}</dd>
-      {booking.discount > 0 && (
-        <>
-          <dt className="text-gray-500">Tiền vé</dt>
-          <dd>{formatPrice(booking.subtotal)}</dd>
-          <dt className="text-gray-500">Giảm giá</dt>
-          <dd className="text-green-700">−{formatPrice(booking.discount)} <span className="font-mono text-xs">({booking.couponCode})</span></dd>
-        </>
-      )}
+      <OrderItems booking={booking} />
       <dt className="text-gray-500">Tổng tiền</dt>
       <dd className="font-bold text-brand">{formatPrice(booking.totalPrice)}</dd>
     </dl>

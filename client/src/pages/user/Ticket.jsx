@@ -5,6 +5,7 @@ import api from '../../api/axios'
 import { Poster } from '../../components/MovieCard'
 import RefundButton, { RefundInfo } from '../../components/RefundButton'
 import { useAuth } from '../../context/AuthContext'
+import { hasPendingPickup } from '../../lib/concessions'
 import { errorMessage } from '../../lib/errors'
 import { formatDateTime, formatPrice } from '../../lib/movie'
 
@@ -76,7 +77,10 @@ export default function Ticket() {
 
   const checkedIn = !!booking.checkedInAt
   const ended = !!showtime && new Date(showtime.endTime).getTime() <= now
-  const dimmed = checkedIn || ended
+  const items = booking.items ?? []
+  // Còn bắp nước chờ nhận thì mã QR phải rõ, kể cả khi đã vào rạp: quầy cần quét nó
+  const pickupPending = hasPendingPickup(booking, now)
+  const dimmed = ended || (checkedIn && !pickupPending)
   const cinema = showtime?.room?.cinema
   const sentAt = mail.sentAt ?? booking.emailSentAt
 
@@ -104,10 +108,22 @@ export default function Ticket() {
           <div>
             <dt className="text-gray-500">Tổng tiền</dt>
             <dd className="font-semibold">{formatPrice(booking.totalPrice)}</dd>
+            {items.length > 0 && <dd className="text-xs text-gray-500">Tiền vé {formatPrice(booking.subtotal)}</dd>}
             {booking.discount > 0 && (
               <dd className="text-xs text-green-700">Đã giảm {formatPrice(booking.discount)} ({booking.couponCode})</dd>
             )}
           </div>
+          {items.length > 0 && (
+            <div className="col-span-2">
+              <dt className="text-gray-500">Bắp nước</dt>
+              {items.map((item) => (
+                <dd key={item.concession} className="flex justify-between gap-3 font-semibold">
+                  <span className="min-w-0 break-words">{item.name} × {item.quantity}</span>
+                  <span className="shrink-0 font-normal">{formatPrice(item.unitPrice * item.quantity)}</span>
+                </dd>
+              ))}
+            </div>
+          )}
         </dl>
 
         <div className="relative border-t-2 border-dashed border-gray-200 px-5 pb-6 pt-5 text-center">
@@ -125,6 +141,12 @@ export default function Ticket() {
             <p className="mt-2 rounded bg-gray-100 px-3 py-1.5 text-sm font-semibold text-gray-600">Suất chiếu đã kết thúc, vé hết hiệu lực</p>
           ) : (
             <p className="mt-2 text-xs text-gray-500">Đưa mã QR này cho nhân viên rạp để vào phòng chiếu</p>
+          )}
+          {pickupPending && (
+            <p className="mt-2 rounded bg-amber-50 px-3 py-1.5 text-sm font-semibold text-amber-800">Đưa mã QR này ở quầy bắp nước để nhận món</p>
+          )}
+          {booking.concessionsDeliveredAt && (
+            <p className="mt-2 rounded bg-gray-100 px-3 py-1.5 text-sm text-gray-600">Đã nhận bắp nước lúc {formatDateTime(booking.concessionsDeliveredAt)}</p>
           )}
         </div>
       </div>

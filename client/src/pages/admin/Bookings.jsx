@@ -133,6 +133,24 @@ function DetailModal({ item, onClose, onChanged }) {
           <Info label="Giá mỗi ghế">{formatPrice(b.pricePerSeat)}</Info>
           <Info label="Tổng tiền"><span className="text-base font-bold text-brand">{formatPrice(b.totalPrice)}</span></Info>
           {b.paidAt && <Info label="Thanh toán lúc">{formatDateTime(b.paidAt)}</Info>}
+          {b.items?.length > 0 && (
+            <>
+              <div className="col-span-2">
+                <Info label="Bắp nước">
+                  <ul>
+                    {b.items.map((item) => (
+                      <li key={item.concession} className="flex justify-between gap-3">
+                        <span className="min-w-0 break-words">{item.name} × {item.quantity}</span>
+                        <span className="shrink-0">{formatPrice(item.unitPrice * item.quantity)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </Info>
+              </div>
+              <Info label="Tiền bắp nước">{formatPrice(b.concessionsTotal)}</Info>
+              <Info label="Giao bắp nước">{b.concessionsDeliveredAt ? formatDateTime(b.concessionsDeliveredAt) : 'Chưa giao'}</Info>
+            </>
+          )}
         </dl>
 
         <div className="mt-5 border-t pt-4">
@@ -177,13 +195,17 @@ function DetailModal({ item, onClose, onChanged }) {
               {cancelling ? 'Đang hủy...' : 'Hủy đơn'}
             </button>
           )}
-          {hq && b.paymentStatus === 'paid' && !b.checkedInAt && (
+          {hq && b.paymentStatus === 'paid' && !b.checkedInAt && !b.concessionsDeliveredAt && (
             <button onClick={refund} disabled={cancelling} className="h-10 rounded bg-red-600 px-4 text-sm font-bold text-white hover:bg-red-700 disabled:opacity-60">
               {cancelling ? 'Đang hủy...' : 'Hủy vé & hoàn tiền'}
             </button>
           )}
         </div>
-        {hq && b.paymentStatus === 'paid' && b.checkedInAt && <p className="mt-3 text-xs text-gray-400">Vé đã được sử dụng nên không hoàn tiền được.</p>}
+        {hq && b.paymentStatus === 'paid' && (b.checkedInAt || b.concessionsDeliveredAt) && (
+          <p className="mt-3 text-xs text-gray-400">
+            {b.checkedInAt ? 'Vé đã được sử dụng nên không hoàn tiền được.' : 'Bắp nước đã được giao nên không hoàn tiền được.'}
+          </p>
+        )}
         {!hq && b.paymentStatus === 'paid' && <p className="mt-3 text-xs text-gray-400">Cần hủy vé đã thanh toán thì liên hệ trụ sở.</p>}
       </div>
     </div>

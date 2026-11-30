@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import api from '../../api/axios'
+import ConcessionPicker from '../../components/ConcessionPicker'
 import Countdown from '../../components/Countdown'
+import OrderItems from '../../components/OrderItems'
 import PayButton from '../../components/PayButton'
 import { useAuth } from '../../context/AuthContext'
+import { cartLines, cartTotal, changeQuantity, itemsPayload, pruneCart } from '../../lib/concessions'
 import { errorMessage } from '../../lib/errors'
 import { formatDateTime, formatPrice } from '../../lib/movie'
 
@@ -148,6 +151,29 @@ export default function Booking() {
     load()
   }, [load])
 
+  // Bắp nước còn bán ở rạp của suất chiếu, và số phần khách đã chọn
+  const cinemaId = data?.showtime.room.cinema?._id
+  const [menu, setMenu] = useState({ items: [], failed: false })
+  const [cart, setCart] = useState({})
+
+  const loadMenu = useCallback(async () => {
+    if (!cinemaId) return
+    try {
+      const res = await api.get('/concessions', { params: { cinema: cinemaId } })
+      setMenu({ items: res.data, failed: false })
+      setCart((cur) => pruneCart(cur, res.data))
+    } catch {
+      // Không tải được thì bỏ cả giỏ, để tổng tiền trên màn hình luôn đúng với những gì sẽ gửi đi
+      setMenu({ items: [], failed: true })
+      setCart({})
+    }
+  }, [cinemaId])
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    loadMenu()
+  }, [loadMenu])
+
   const toggle = (code) => {
     setError('')
     setSelected((cur) => {
@@ -168,14 +194,26 @@ export default function Booking() {
     setError('')
     setSubmitting(true)
     try {
-      const res = await api.post('/bookings', { showtime: id, seats: selected, coupon: live ? code : undefined })
+      const res = await api.post('/bookings', {
+        showtime: id,
+        seats: selected,
+        coupon: live ? code : undefined,
+        items: itemsPayload(menu.items, cart),
+      })
       setBooking(res.data)
       setHoldOver(false)
       setSelected([])
+      setCart({})
       clearCoupon()
       load()
     } catch (err) {
       const body = err.response?.data
+      if (body?.field === 'items') {
+        // Món vừa hết: ghế chưa bị giữ, tải lại danh sách để món đó rời khỏi giỏ
+        setError(body.message)
+        await loadMenu()
+        return
+      }
       if (body?.field === 'coupon') {
         // Lỗi nằm ở mã (hết lượt, đã dùng...): báo ngay ô mã, ghế vẫn chưa bị giữ
         setQuote(null)
@@ -228,14 +266,7 @@ export default function Booking() {
               <dd>{formatDateTime(booking.showtime.startTime)}</dd>
               <dt className="text-gray-500">Ghế</dt>
               <dd className="font-semibold">{booking.seats.join(', ')}</dd>
-              {booking.discount > 0 && (
-                <>
-                  <dt className="text-gray-500">Tiền vé</dt>
-                  <dd>{formatPrice(booking.subtotal)}</dd>
-                  <dt className="text-gray-500">Giảm giá</dt>
-                  <dd className="text-green-700">−{formatPrice(booking.discount)} <span className="font-mono text-xs">({booking.couponCode})</span></dd>
-                </>
-              )}
+              <OrderItems booking={booking} />
               <dt className="text-gray-500">Tổng tiền</dt>
               <dd className="font-bold text-brand">{formatPrice(booking.totalPrice)}</dd>
               <dt className="text-gray-500">Trạng thái</dt>
@@ -275,7 +306,9 @@ export default function Booking() {
 
   const subtotal = selected.length * showtime.price
   const discount = live ? quote.discount : 0
-  const total = subtotal - discount
+  const extras = closed ? [] : cartLines(menu.items, cart)
+  const extrasTotal = closed ? 0 : cartTotal(menu.items, cart)
+  const total = subtotal - discount + extrasTotal // mã giảm giá chỉ trừ vào tiền vé
   const sorted = [...selected].sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))
 
   return (
@@ -284,6 +317,7 @@ export default function Booking() {
       <h1 className="mt-2 border-l-4 border-brand pl-3 text-2xl font-bold">Chọn ghế</h1>
 
       <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_320px]">
+        <div className="min-w-0 space-y-6">
         <section className="min-w-0 rounded-lg bg-white p-3 shadow-sm sm:p-6">
           {closed && (
             <p className="mb-4 rounded bg-amber-50 px-3 py-2 text-sm text-amber-700">Suất chiếu này đã bắt đầu, không thể đặt vé.</p>
@@ -309,6 +343,14 @@ export default function Booking() {
           <p className="mt-4 text-center text-xs text-gray-400">Còn {available} ghế trống</p>
         </section>
 
+        {!closed && menu.failed && (
+          <p className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-700">Không tải được danh sách bắp nước. Bạn vẫn đặt vé được.</p>
+        )}
+        {!closed && menu.items.length > 0 && (
+          <ConcessionPicker items={menu.items} cart={cart} onChange={(itemId, delta) => { setError(''); setCart((cur) => changeQuantity(cur, itemId, delta)) }} />
+        )}
+        </div>
+
         <aside className="h-fit min-w-0 rounded-lg bg-white p-5 shadow-sm lg:sticky lg:top-4">
           <h2 className="text-lg font-bold">{showtime.movie.title}</h2>
           <p className="mt-1 text-sm text-gray-500">{showtime.room.cinema.name} — {showtime.room.name}</p>
@@ -323,11 +365,30 @@ export default function Booking() {
               <span className="text-gray-500">Giá mỗi ghế</span>
               <span>{formatPrice(showtime.price)}</span>
             </div>
+            {extras.length > 0 && (
+              <div className="mt-2 flex justify-between">
+                <span className="text-gray-500">Tiền vé</span>
+                <span>{formatPrice(subtotal)}</span>
+              </div>
+            )}
             {discount > 0 && (
               <div className="mt-2 flex justify-between text-green-700">
                 <span>Giảm giá ({quote.coupon.code})</span>
                 <span>−{formatPrice(discount)}</span>
               </div>
+            )}
+            {extras.length > 0 && (
+              <>
+                <div className="mt-2 flex justify-between">
+                  <span className="text-gray-500">Bắp nước</span>
+                  <span>{formatPrice(extrasTotal)}</span>
+                </div>
+                <ul className="mt-1 space-y-0.5 pl-3 text-xs text-gray-500">
+                  {extras.map((line) => (
+                    <li key={line._id} className="break-words">{line.name} × {line.quantity}</li>
+                  ))}
+                </ul>
+              </>
             )}
             <div className="mt-3 flex justify-between border-t pt-3 text-base">
               <span className="font-semibold">Tổng tiền</span>
@@ -372,6 +433,7 @@ export default function Booking() {
           )}
 
           {notice && <p className="mb-3 text-sm text-amber-600">{notice}</p>}
+          {extras.length > 0 && selected.length === 0 && <p className="mb-3 text-sm text-amber-600">Chọn ít nhất một ghế để đặt kèm bắp nước.</p>}
           {error && <p className="mb-3 rounded bg-red-50 px-3 py-2 text-sm text-red-600">{error}</p>}
 
           {user ? (
