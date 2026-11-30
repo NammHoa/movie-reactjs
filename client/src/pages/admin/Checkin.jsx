@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import api from '../../api/axios'
+import { gateBanner } from '../../lib/concessions'
 import { errorMessage } from '../../lib/errors'
 import { formatDateTime } from '../../lib/movie'
 import { hasCamera, scanImageFile, startCameraScan } from '../../lib/qrScan'
@@ -27,15 +28,19 @@ function Detail({ label, children }) {
   )
 }
 
-// Banner nói về việc vào rạp. Hai trường hợp liên quan bắp nước cần câu khác, để quầy không tưởng là vé bị từ chối
+// Banner nói về việc vào rạp. Các trường hợp liên quan bắp nước cần câu khác, để quầy không tưởng là vé bị từ chối
 function bannerFor(result, pickup) {
-  if (pickup?.status === 'delivered_now') {
+  const kind = gateBanner(result.status, pickup?.status)
+  if (kind === 'delivered_now') {
     return { cls: 'bg-green-600', icon: '✓', title: 'ĐÃ GIAO BẮP NƯỚC', message: pickup.message }
   }
-  if (result.status === 'used' && pickup?.status === 'ready') {
+  if (kind === 'used_pickup_pending') {
     return { cls: 'bg-amber-500', icon: '!', title: 'ĐÃ VÀO RẠP, CÒN BẮP NƯỚC', message: 'Vé đã dùng để vào rạp. Bắp nước chưa được giao.' }
   }
-  return { ...(BANNERS[result.status] ?? BANNERS.notfound), message: result.message }
+  if (kind === 'valid_after_pickup') {
+    return { ...BANNERS.valid, message: 'Đã giao bắp nước. Khách chưa được xác nhận vào rạp.' }
+  }
+  return { ...(BANNERS[kind] ?? BANNERS.notfound), message: result.message }
 }
 
 const PICKUP_BADGES = {
