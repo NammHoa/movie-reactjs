@@ -39,6 +39,7 @@ function buildContent(booking) {
 
   const items = booking.items ?? []
   const discounted = booking.discount > 0
+  const pickupNote = items.length ? 'Đưa cùng mã QR này ở quầy bắp nước để nhận món.' : ''
 
   const rows = [
     ['Phim', movie],
@@ -66,6 +67,7 @@ function buildContent(booking) {
     `Xem vé điện tử: ${link}`,
     '',
     'Đưa mã QR (đính kèm trong email này hoặc trong trang vé) cho nhân viên rạp để vào phòng chiếu.',
+    ...(pickupNote ? [pickupNote] : []),
   ].join('\n')
 
   // Dùng bảng và style trực tiếp: nhiều ứng dụng email không hiểu CSS hiện đại
@@ -89,7 +91,8 @@ ${rows
 <div style="font-family:Consolas,monospace;font-size:28px;font-weight:bold;letter-spacing:4px;margin-top:4px">${esc(booking.code)}</div>
 </div>
 <p style="margin:0 0 20px;text-align:center"><a href="${esc(link)}" style="display:inline-block;background:#dc2626;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 24px;border-radius:6px">Xem vé điện tử</a></p>
-<p style="margin:0;font-size:12px;color:#6b7280;line-height:1.5">Đưa mã QR đính kèm (ve-${esc(booking.code)}.png) hoặc mở vé điện tử cho nhân viên rạp để vào phòng chiếu.</p>
+<p style="margin:0;font-size:12px;color:#6b7280;line-height:1.5">Đưa mã QR đính kèm (ve-${esc(booking.code)}.png) hoặc mở vé điện tử cho nhân viên rạp để vào phòng chiếu.</p>${pickupNote ? `
+<p style="margin:12px 0 0;padding:10px 12px;background:#fffbeb;border-radius:6px;font-size:13px;font-weight:bold;color:#92400e;line-height:1.5">${pickupNote}</p>` : ''}
 </td></tr></table></td></tr></table></body></html>`
 
   return { subject: `Vé xem phim ${movie} — mã ${booking.code}`, html, text }

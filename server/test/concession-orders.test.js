@@ -301,3 +301,27 @@ test('email vé liệt kê món và escape tên món', () => {
   assert.ok(mail.text.includes('Tiền vé: 90.000đ') && mail.text.includes('Tiền bắp nước: 198.000đ'))
   assert.ok(!mail.html.includes('<script>') && mail.html.includes('&lt;script&gt;Combo'))
 })
+
+test('quét quá sớm: phần bắp nước nói về giờ nhận món, phần vé vẫn nói về giờ vào rạp', async () => {
+  const booking = await paidOrder(5)
+  const seen = (await call(managerA, 'GET', `/admin/tickets/${booking.code}`)).json
+  assert.deepEqual([seen.result.status, seen.pickup.status], ['too_early', 'too_early'])
+  assert.equal(seen.pickup.message, 'Chưa đến giờ nhận bắp nước (mở trước giờ chiếu 2 tiếng)')
+  assert.equal(seen.result.message, 'Chưa đến giờ vào rạp (mở trước giờ chiếu 2 tiếng)')
+})
+
+test('email vé chỉ dặn ra quầy bắp nước khi đơn có món', () => {
+  const { buildContent } = require('../src/services/ticketEmail')
+  const order = {
+    _id: 'x', code: 'MAIL0002', seats: ['A1'], subtotal: 90000, discount: 0, concessionsTotal: 99000, totalPrice: 189000,
+    items: [{ name: 'Combo', unitPrice: 99000, quantity: 1 }],
+    user: { name: 'Khách' },
+    showtime: { startTime: new Date(), movie: { title: 'Phim' }, room: { name: 'P1', cinema: { name: 'Rạp' } } },
+  }
+  const line = 'Đưa cùng mã QR này ở quầy bắp nước để nhận món.'
+  const withItems = buildContent(order)
+  assert.ok(withItems.text.includes(line), 'bản chữ thiếu lời dặn')
+  assert.ok(withItems.html.includes(line), 'bản HTML thiếu lời dặn')
+  const ticketOnly = buildContent({ ...order, items: [], concessionsTotal: 0, totalPrice: 90000 })
+  assert.ok(!ticketOnly.text.includes('quầy bắp nước') && !ticketOnly.html.includes('quầy bắp nước'))
+})

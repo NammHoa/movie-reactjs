@@ -27,3 +27,10 @@ export const hasPendingPickup = (booking, now) =>
   !booking.concessionsDeliveredAt &&
   !!booking.showtime &&
   new Date(booking.showtime.endTime).getTime() > now
+
+// Băng lớn ở màn soát vé. Giao món xong mà khách chưa vào rạp thì vẫn phải báo tình trạng vé, nếu không dễ cho vào mà quên soát
+export function gateBanner(resultStatus, pickupStatus) {
+  if (pickupStatus === 'delivered_now') return resultStatus === 'valid' ? 'valid_after_pickup' : 'delivered_now'
+  if (resultStatus === 'used' && pickupStatus === 'ready') return 'used_pickup_pending'
+  return resultStatus
+}

@@ -43,7 +43,9 @@ function judgePickup(booking, now) {
   const blocked = unusable(booking)
   if (blocked) return blocked
   if (booking.concessionsDeliveredAt) return { status: 'delivered', message: 'Bắp nước đã được giao' }
-  return outsideWindow(booking.showtime, now) ?? { status: 'ready', message: 'Chờ giao bắp nước' }
+  const outside = outsideWindow(booking.showtime, now)
+  if (outside?.status === 'too_early') return { ...outside, message: 'Chưa đến giờ nhận bắp nước (mở trước giờ chiếu 2 tiếng)' }
+  return outside ?? { status: 'ready', message: 'Chờ giao bắp nước' }
 }
 
 const view = (booking, now = new Date()) => ({ result: judge(booking, now), booking, pickup: judgePickup(booking, now) })

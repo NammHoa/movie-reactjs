@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { cartLines, cartTotal, changeQuantity, hasPendingPickup, itemsPayload, itemsText, pruneCart } from '../src/lib/concessions.js'
+import { cartLines, cartTotal, changeQuantity, gateBanner, hasPendingPickup, itemsPayload, itemsText, pruneCart } from '../src/lib/concessions.js'
 
 const items = [{ _id: 'a', name: 'Combo', price: 99000 }, { _id: 'b', name: 'Nước', price: 15000 }]
 
@@ -45,5 +45,22 @@ test('còn món chờ nhận thì vé vẫn còn dùng được ở quầy', () 
     { showtime: null },
   ]) {
     assert.equal(hasPendingPickup({ ...base, ...change }, now), false, JSON.stringify(change))
+  }
+})
+
+test('băng thông báo soát vé: giao bắp trước khi vào rạp vẫn phải nhắc soát vé', () => {
+  assert.equal(gateBanner('valid', 'delivered_now'), 'valid_after_pickup')
+  assert.equal(gateBanner('used', 'delivered_now'), 'delivered_now')
+  assert.equal(gateBanner('used', 'ready'), 'used_pickup_pending')
+  for (const [result, pickup] of [
+    ['valid', 'ready'],
+    ['valid', undefined],
+    ['used', 'delivered'],
+    ['used', undefined],
+    ['checked_in', 'ready'],
+    ['checked_in', 'delivered'],
+    ['other_cinema', undefined],
+  ]) {
+    assert.equal(gateBanner(result, pickup), result, `${result} + ${pickup}`)
   }
 })
