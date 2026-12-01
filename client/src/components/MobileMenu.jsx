@@ -4,7 +4,7 @@ import { MENU } from '../lib/menu'
 import { isStaff } from '../lib/roles'
 
 const rowCls = 'flex min-h-11 shrink-0 items-center justify-between gap-3 border-b border-gray-100 px-4 py-2 text-sm font-semibold uppercase'
-const authBtn = 'flex h-11 flex-1 items-center justify-center rounded border border-brand text-sm font-bold uppercase'
+const loginBtn = 'flex h-11 w-full items-center justify-center rounded bg-brand text-sm font-bold uppercase text-white hover:bg-brand-dark'
 
 const Icon = ({ d, className = 'h-6 w-6' }) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" className={className}>
@@ -99,9 +99,8 @@ export default function MobileMenu({ user, onLogout, active }) {
                 </button>
               </>
             ) : (
-              <div className="flex gap-3 p-4">
-                <Link to="/login" className={`${authBtn} bg-white text-brand`}>Đăng nhập</Link>
-                <Link to="/register" className={`${authBtn} bg-brand text-white`}>Đăng ký</Link>
+              <div className="p-4">
+                <Link to="/login" className={loginBtn}>Đăng nhập</Link>
               </div>
             )}
           </nav>

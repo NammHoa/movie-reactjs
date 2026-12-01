@@ -5,7 +5,7 @@ import { MENU, activeMenu } from '../src/lib/menu.js'
 test('đủ 7 mục đúng thứ tự', () => {
   assert.deepEqual(MENU.map((m) => [m.label, m.to]), [
     ['Mua vé', '/#movie-list'],
-    ['Movie Talk', '/movie-talk'],
+    ['Phim', '/movie-talk'],
     ['Rạp chiếu phim', '/cinemas'],
     ['Tin mới & Ưu đãi', '/news'],
     ['Shop', '/shop'],

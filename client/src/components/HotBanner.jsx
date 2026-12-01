@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import api from '../api/axios'
 import BannerSlider from './BannerSlider'
 
-// Banner đầu trang Movie Talk: cùng danh sách phim với banner trang chủ, nhưng tự trượt
+// Banner đầu trang Phim: cùng danh sách phim với banner trang chủ, nhưng tự trượt
 export default function HotBanner() {
   const [items, setItems] = useState([])
 

@@ -34,10 +34,7 @@ export default function Navbar() {
               </button>
             </>
           ) : (
-            <>
-              <Link to="/login" className={accountItem}>Đăng nhập</Link>
-              <Link to="/register" className={`${accountItem} text-brand`}>Đăng ký</Link>
-            </>
+            <Link to="/login" className={accountItem}>Đăng nhập</Link>
           )}
         </nav>
 
