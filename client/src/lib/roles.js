@@ -32,8 +32,10 @@ export const adminMenu = (role) => {
 }
 
 // Tên người Việt: tên gọi là từ cuối. Chuẩn hóa NFC để không cắt mất dấu
+export const givenName = (name) => String(name ?? '').normalize('NFC').trim().split(/\s+/).pop()
+
 export const initialOf = (name) => {
-  const given = String(name ?? '').normalize('NFC').trim().split(/\s+/).pop()
+  const given = givenName(name)
   return given ? Array.from(given)[0].toLocaleUpperCase('vi') : '?'
 }
 

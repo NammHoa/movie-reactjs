@@ -2,15 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { MENU } from '../lib/menu'
 import { isStaff } from '../lib/roles'
+import Icon from './Icon'
 
 const rowCls = 'flex min-h-11 shrink-0 items-center justify-between gap-3 border-b border-gray-100 px-4 py-2 text-sm font-semibold uppercase'
 const loginBtn = 'flex h-11 w-full items-center justify-center rounded bg-brand text-sm font-bold uppercase text-white hover:bg-brand-dark'
-
-const Icon = ({ d, className = 'h-6 w-6' }) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" className={className}>
-    <path d={d} />
-  </svg>
-)
 
 const BARS = 'M4 6h16M4 12h16M4 18h16'
 const CLOSE = 'M6 6l12 12M18 6L6 18'
@@ -70,9 +65,9 @@ export default function MobileMenu({ user, onLogout, active }) {
         <Icon d={open ? CLOSE : BARS} />
       </button>
 
-      {/* Neo theo header (phần tử relative). Danh sách bắt đầu ở 3.5rem: nút 44px cộng đệm 12px, và che luôn viền của header */}
+      {/* Neo theo header (phần tử relative). Phía trên danh sách là dải tối 5px và hàng header cao 3.5rem */}
       {open && (
-        <div id="mobile-menu" className="absolute inset-x-0 top-full z-40 flex h-[calc(100dvh-3.5rem)] flex-col overflow-y-auto overscroll-contain border-t-2 border-[#ddd3b5] bg-white">
+        <div id="mobile-menu" className="absolute inset-x-0 top-full z-40 flex h-[calc(100dvh-3.5rem-5px)] flex-col overflow-y-auto overscroll-contain border-t-2 border-[#ddd3b5] bg-white">
           <nav aria-label="Menu chính" className="flex shrink-0 flex-col">
             {MENU.map((m) => (
               <Link

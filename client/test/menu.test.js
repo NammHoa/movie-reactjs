@@ -1,10 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { MENU, activeMenu } from '../src/lib/menu.js'
+import { MENU, TICKET, activeMenu, activeTab } from '../src/lib/menu.js'
 
-test('đủ 7 mục đúng thứ tự', () => {
+test('nút Mua vé tách khỏi 6 mục menu', () => {
+  assert.deepEqual([TICKET.label, TICKET.to], ['Mua vé', '/#movie-list'])
   assert.deepEqual(MENU.map((m) => [m.label, m.to]), [
-    ['Mua vé', '/#movie-list'],
     ['Phim', '/movie-talk'],
     ['Rạp chiếu phim', '/cinemas'],
     ['Tin mới & Ưu đãi', '/news'],
@@ -12,6 +12,22 @@ test('đủ 7 mục đúng thứ tự', () => {
     ['De Coin', '/de-coin'],
     ['Quảng cáo & Thuê rạp', '/rent'],
   ])
+})
+
+test('Phim xổ xuống đúng hai tab, chỉ Phim có mục con', () => {
+  assert.deepEqual(MENU[0].children, [
+    { label: 'Phim đang chiếu', to: '/movie-talk' },
+    { label: 'Phim sắp chiếu', to: '/movie-talk?tab=coming' },
+  ])
+  assert.equal(MENU.filter((m) => m.children).length, 1)
+})
+
+test('tô tab đang xem', () => {
+  assert.equal(activeTab('/movie-talk', ''), '/movie-talk')
+  assert.equal(activeTab('/movie-talk', '?tab=coming'), '/movie-talk?tab=coming')
+  assert.equal(activeTab('/movie-talk/', '?tab=xyz'), '/movie-talk')
+  assert.equal(activeTab('/cinemas', '?tab=coming'), null)
+  assert.equal(activeTab('/', ''), null)
 })
 
 test('4 mục chưa làm', () => {
