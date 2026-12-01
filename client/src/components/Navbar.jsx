@@ -30,7 +30,7 @@ export default function Navbar() {
 
         <TicketButton active={active === TICKET.to} className="ml-auto lg:ml-1" />
 
-        <nav aria-label="Menu chính" className={`hidden min-w-0 flex-1 items-center justify-center whitespace-nowrap lg:flex ${textCls}`}>
+        <nav aria-label="Menu chính" className={`hidden min-w-0 flex-1 items-center whitespace-nowrap lg:ml-1 lg:flex ${textCls}`}>
           {MENU.map((m) => {
             const color = m.to === active ? 'text-brand' : 'text-gray-700'
             return m.children ? (
