@@ -3,7 +3,7 @@ import { rankMeta } from '../lib/movie'
 import AgeBadge from './AgeBadge'
 import { Poster } from './MovieCard'
 
-// Thẻ phim ở Movie Talk. rank: thứ hạng bán vé, null thì không hiện số
+// Thẻ phim ở trang Phim. rank: thứ hạng bán vé, null thì không hiện số
 export default function TalkCard({ movie, rank }) {
   return (
     <Link to={`/movies/${movie._id}`} className="group flex h-full min-w-0 flex-col border border-gray-200 bg-white transition hover:shadow-md">

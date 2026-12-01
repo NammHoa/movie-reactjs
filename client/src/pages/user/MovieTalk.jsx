@@ -59,7 +59,7 @@ export default function MovieTalk() {
 
   return (
     <main>
-      <h1 className="sr-only">Movie Talk</h1>
+      <h1 className="sr-only">Phim</h1>
 
       {/* Nằm ngoài phần đổi theo tab nên chuyển tab không làm banner tải lại */}
       <HotBanner />

@@ -1,4 +1,4 @@
-// Hai tab của Movie Talk. search là phần sau dấu ? trên đường dẫn, để bấm "Quay lại" về đúng tab
+// Hai tab của trang Phim. search là phần sau dấu ? trên đường dẫn, để bấm "Quay lại" về đúng tab
 export const TALK_TABS = [
   { status: 'now_showing', label: 'Phim đang chiếu', search: '' },
   { status: 'coming_soon', label: 'Phim sắp chiếu', search: '?tab=coming' },

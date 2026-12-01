@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { ADMIN_ICONS } from '../src/lib/adminIcons.js'
-import { adminLinks, adminMenu, homePathFor, initialOf, isStaff } from '../src/lib/roles.js'
+import { adminLinks, adminMenu, givenName, homePathFor, initialOf, isStaff } from '../src/lib/roles.js'
 
 test('nhân viên là trụ sở và quản lý rạp', () => {
   assert.deepEqual([{ role: 'admin' }, { role: 'manager' }, { role: 'user' }, null].map(isStaff), [true, true, false, false])
@@ -49,4 +49,12 @@ test('chữ cái đại diện lấy từ tên gọi', () => {
     ['N', 'Â', 'A', 'Đ', '?', '?'],
   )
   assert.equal(initialOf('Ân'.normalize('NFD')), 'Â'.normalize('NFC'))
+})
+
+test('givenName lấy từ cuối của họ tên', () => {
+  assert.equal(givenName('Nguyễn Văn Nam'), 'Nam')
+  assert.equal(givenName('  Lan  '), 'Lan')
+  assert.equal(givenName('Đặng Thị Ánh'.normalize('NFD')), 'Ánh')
+  assert.equal(givenName('   '), '')
+  assert.equal(givenName(undefined), '')
 })
