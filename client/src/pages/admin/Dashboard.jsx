@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import api from '../../api/axios'
 import { errorMessage } from '../../lib/errors'
 import { dayLabel, formatPrice } from '../../lib/movie'
+import AdminIcon from './AdminIcon'
 import { ErrorText, PageHeader } from './ui'
 
 const RANGES = [7, 30, 90]
@@ -23,11 +24,14 @@ const STATUS_ROWS = [
 const shortDate = (key) => `${key.slice(8, 10)}/${key.slice(5, 7)}`
 const number = (n) => Number(n).toLocaleString('vi-VN')
 
-function StatCard({ label, value, hint }) {
+function StatCard({ icon, tone, label, value, hint }) {
   return (
-    <div className="rounded-lg bg-white p-4 shadow-sm sm:p-5">
+    <div className="rounded-xl bg-white p-4 shadow-sm sm:p-5">
+      <span className={`mb-3 flex h-10 w-10 items-center justify-center rounded-lg ${tone}`}>
+        <AdminIcon name={icon} className="h-6 w-6" />
+      </span>
       <p className="text-sm text-gray-500">{label}</p>
-      <p className="mt-1 break-words text-xl font-bold text-brand sm:text-2xl">{value}</p>
+      <p className="mt-1 break-words text-xl font-bold text-admin-ink sm:text-2xl">{value}</p>
       {hint && <p className="mt-1 text-xs text-gray-400">{hint}</p>}
     </div>
   )
@@ -202,15 +206,17 @@ export default function Dashboard() {
 
       {data && (
         <div className={`space-y-4 transition-opacity ${loading ? 'opacity-60' : ''}`}>
-          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
             <StatCard
+              icon="cash"
+              tone="bg-red-50 text-brand"
               label="Doanh thu"
               value={formatPrice(data.summary.revenue)}
               hint={`${days} ngày gần nhất${data.summary.concessionsRevenue > 0 ? ` · gồm bắp nước ${formatPrice(data.summary.concessionsRevenue)}` : ''}`}
             />
-            <StatCard label="Vé đã bán" value={number(data.summary.tickets)} hint={`${days} ngày gần nhất`} />
-            <StatCard label="Đơn đã thanh toán" value={number(data.summary.paidBookings)} hint={`${days} ngày gần nhất`} />
-            <StatCard label="Chờ thanh toán" value={number(data.status.pending)} hint="Hiện tại" />
+            <StatCard icon="ticket" tone="bg-blue-50 text-blue-700" label="Vé đã bán" value={number(data.summary.tickets)} hint={`${days} ngày gần nhất`} />
+            <StatCard icon="check" tone="bg-emerald-50 text-emerald-700" label="Đơn đã thanh toán" value={number(data.summary.paidBookings)} hint={`${days} ngày gần nhất`} />
+            <StatCard icon="clock" tone="bg-amber-50 text-amber-700" label="Chờ thanh toán" value={number(data.status.pending)} hint="Hiện tại" />
           </div>
           <DailyChart key={data.range.days} daily={data.daily} />
           <div className="grid gap-4 lg:grid-cols-2">

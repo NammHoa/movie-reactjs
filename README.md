@@ -33,6 +33,7 @@ Xây dựng bằng **React + Express + MongoDB**, chạy thật trên Vercel, Re
 - Phim, banner, mã giảm giá, rạp, phòng, người dùng và hoàn tiền chỉ trụ sở làm được.
 
 **Quản trị trụ sở (admin)**
+- Khu quản trị (cả trụ sở và quản lý rạp) có khung riêng: menu trái chia nhóm theo quyền; trên điện thoại và máy tính bảng, menu trượt ra từ nút ba gạch.
 - Tổng quan: doanh thu theo ngày, số vé, phim bán chạy, tình trạng đơn.
 - Quản lý phim, rạp, phòng chiếu, suất chiếu (chặn trùng lịch trong cùng phòng), mã giảm giá, người dùng và phân quyền.
 - Đơn đặt vé: tìm kiếm, lọc, xem lịch sử thanh toán, hủy đơn chưa thanh toán, hủy và hoàn tiền đơn đã thanh toán.

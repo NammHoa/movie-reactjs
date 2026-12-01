@@ -3,6 +3,7 @@ import api from '../../api/axios'
 import { Poster } from '../../components/MovieCard'
 import { STATUS_LABELS, STATUS_STYLES, formatDate } from '../../lib/movie'
 import MovieForm from './MovieForm'
+import { PageHeader, primaryBtn } from './ui'
 
 export default function Movies() {
   const [movies, setMovies] = useState([])
@@ -39,15 +40,14 @@ export default function Movies() {
 
   return (
     <div>
-      <div className="mb-6 flex items-center justify-between">
-        <h1 className="border-l-4 border-brand pl-3 text-2xl font-bold">Quản lý phim</h1>
-        <button
-          onClick={() => setEditing(null)}
-          className="rounded bg-brand px-4 py-2 text-sm font-bold text-white hover:bg-brand-dark"
-        >
-          + Thêm phim
-        </button>
-      </div>
+      <PageHeader
+        title="Quản lý phim"
+        action={
+          <button onClick={() => setEditing(null)} className={primaryBtn}>
+            + Thêm phim
+          </button>
+        }
+      />
 
       {error && <p className="mb-4 rounded bg-red-50 px-3 py-2 text-sm text-red-600">{error}</p>}
 
