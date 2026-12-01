@@ -3,6 +3,8 @@
 @theme {
   --color-brand: #d71920;
   --color-brand-dark: #b3141a;
+  --color-admin-bg: #f2f5fb;
+  --color-admin-ink: #25396f;
 }
 
 body {

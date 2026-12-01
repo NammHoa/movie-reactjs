@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router-dom'
+import { Route, Routes, useMatch } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import RateLimitToast from './components/RateLimitToast'
 import ScrollToTop from './components/ScrollToTop'
@@ -31,10 +31,13 @@ import MovieTalk from './pages/user/MovieTalk'
 import { MENU } from './lib/menu'
 
 export default function App() {
+  // Khu quản trị có khung riêng, không dùng thanh menu của trang khách
+  const inAdmin = useMatch('/admin/*')
+
   return (
     <>
       <ScrollToTop />
-      <Navbar />
+      {!inAdmin && <Navbar />}
       <RateLimitToast />
       <Routes>
         <Route path="/" element={<Home />} />
