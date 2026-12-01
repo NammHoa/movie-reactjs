@@ -28,9 +28,10 @@ export default function Navbar() {
           <span className="text-gray-800">Cinema</span>
         </Link>
 
-        <TicketButton active={active === TICKET.to} className="ml-auto lg:ml-1" />
+        {/* Từ lg, ml-auto ở đây và ở phần tài khoản chia đều chỗ trống, nên "Mua vé" đi liền với menu thành một cụm ở giữa */}
+        <TicketButton active={active === TICKET.to} className="ml-auto" />
 
-        <nav aria-label="Menu chính" className={`hidden min-w-0 flex-1 items-center whitespace-nowrap lg:ml-1 lg:flex ${textCls}`}>
+        <nav aria-label="Menu chính" className={`hidden min-w-0 items-center whitespace-nowrap lg:ml-1 lg:flex ${textCls}`}>
           {MENU.map((m) => {
             const color = m.to === active ? 'text-brand' : 'text-gray-700'
             return m.children ? (
@@ -49,7 +50,7 @@ export default function Navbar() {
           })}
         </nav>
 
-        <nav aria-label="Tài khoản" className={`hidden shrink-0 whitespace-nowrap lg:block ${textCls}`}>
+        <nav aria-label="Tài khoản" className={`hidden shrink-0 whitespace-nowrap lg:ml-auto lg:block ${textCls}`}>
           {user ? (
             <HeaderDropdown
               id="menu-account"
