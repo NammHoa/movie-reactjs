@@ -145,7 +145,7 @@ export default function Cinemas() {
           return (
             <section key={c._id} className="rounded-lg bg-white shadow-sm">
               <div className="flex flex-wrap items-start justify-between gap-3 border-b p-4">
-                <div>
+                <div className="min-w-0 break-words">
                   <h2 className="text-lg font-bold">{c.name}</h2>
                   <p className="text-sm text-gray-500">{[c.address, c.city].filter(Boolean).join(', ') || 'Chưa có địa chỉ'}</p>
                 </div>
