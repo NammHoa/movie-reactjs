@@ -40,6 +40,15 @@ export const toLocalInput = (iso) => {
 export const dayLabel = (key) =>
   new Date(`${key}T00:00:00`).toLocaleDateString('vi-VN', { weekday: 'short', day: '2-digit', month: '2-digit' })
 
+// { weekday: "Thứ Ba", date: "15/12" } cho thẻ ngày
+export const dayParts = (key) => {
+  const d = new Date(`${key}T00:00:00`)
+  return {
+    weekday: d.toLocaleDateString('vi-VN', { weekday: 'long' }),
+    date: `${pad(d.getDate())}/${pad(d.getMonth() + 1)}`,
+  }
+}
+
 // "127 phút | 1/5/2026"; chưa có ngày khởi chiếu thì chỉ còn thời lượng
 export const rankMeta = ({ duration, releaseDate }) =>
   [`${duration} phút`, releaseDate && formatDate(releaseDate)].filter(Boolean).join(' | ')
