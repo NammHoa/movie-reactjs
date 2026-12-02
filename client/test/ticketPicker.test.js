@@ -83,22 +83,67 @@ test('suất chọn phải nằm trong danh sách đang hiện', () => {
   assert.equal(resolve(data, { ...base, showtime: 'zzz' }).showtime, null)
 })
 
+test('rạp của thành phố: xếp theo tên, thành phố một rạp vẫn liệt kê', () => {
+  assert.deepEqual(resolve(data, { city: 'Hà Nội' }).cinemaOptions, [
+    { _id: 'c1', name: 'Rạp c1' },
+    { _id: 'c2', name: 'Rạp c2' },
+  ])
+  assert.deepEqual(resolve(data, { city: 'Đà Nẵng' }).cinemaOptions, [{ _id: 'c3', name: 'Rạp c3' }])
+})
+
+test('rạp: mặc định tất cả rạp, rạp lạ hoặc của thành phố khác thì về tất cả rạp', () => {
+  assert.equal(resolve(data, { city: 'Hà Nội' }).cinema, null)
+  assert.equal(resolve(data, { city: 'Hà Nội', cinema: 'c2' }).cinema, 'c2')
+  assert.equal(resolve(data, { city: 'Hà Nội', cinema: 'c3' }).cinema, null)
+  assert.equal(resolve(data, { city: 'Hà Nội', cinema: 'zzz' }).cinema, null)
+})
+
+test('thành phố chỉ có một rạp thì cinema luôn null', () => {
+  assert.equal(resolve(data, { city: 'Đà Nẵng', cinema: 'c3' }).cinema, null)
+})
+
+test('chọn rạp thì phim chỉ gồm phim có suất ở rạp đó', () => {
+  assert.deepEqual(ids(resolve(data, { city: 'Hà Nội', cinema: 'c1' }).movies), ['b'])
+  assert.deepEqual(ids(resolve(data, { city: 'Hà Nội', cinema: 'c2' }).movies), ['a'])
+  assert.deepEqual(ids(resolve(data, { city: 'Hà Nội' }).movies), ['a', 'b'])
+})
+
+test('phim không có suất ở rạp đang chọn thì bị bỏ chọn', () => {
+  const v = resolve(data, { city: 'Hà Nội', cinema: 'c1', movie: 'a', showtime: 's3' })
+  assert.equal(v.movie, null)
+  assert.equal(v.date, null)
+  assert.equal(v.showtime, null)
+})
+
+test('suất chỉ hiện rạp đang chọn', () => {
+  const both = [...data, mk('s9', 'b', 'c2', D1, 'Hà Nội')]
+  const ofCinemas = (wanted) => resolve(both, { city: 'Hà Nội', movie: 'b', ...wanted }).cinemas.map((c) => c.cinema._id)
+  assert.deepEqual(ofCinemas({}), ['c1', 'c2'])
+  assert.deepEqual(ofCinemas({ cinema: 'c1' }), ['c1'])
+  assert.deepEqual(ofCinemas({ cinema: 'c2' }), ['c2'])
+})
+
 test('choose xoá các lựa chọn phía sau', () => {
-  const cur = { city: 'A', movie: 'm', date: 'd', showtime: 's' }
-  assert.deepEqual(choose(cur, 'movie', 'n'), { city: 'A', movie: 'n', date: null, showtime: null })
+  const cur = { city: 'A', cinema: 'c', movie: 'm', date: 'd', showtime: 's' }
+  assert.deepEqual(choose(cur, 'movie', 'n'), { city: 'A', cinema: 'c', movie: 'n', date: null, showtime: null })
   assert.deepEqual(choose(cur, 'showtime', 't'), { ...cur, showtime: 't' })
-  assert.deepEqual(choose(cur, 'city', 'B'), { city: 'B', movie: null, date: null, showtime: null })
+  assert.deepEqual(choose(cur, 'cinema', 'c2'), { city: 'A', cinema: 'c2', movie: null, date: null, showtime: null })
+  assert.deepEqual(choose(cur, 'city', 'B'), { city: 'B', cinema: null, movie: null, date: null, showtime: null })
 })
 
 test('selectionOf trả về chuỗi thuần để ghi lên địa chỉ', () => {
   const view = resolve(data, { city: 'Hà Nội', movie: 'b', showtime: 's1' })
-  assert.deepEqual(selectionOf(view), { city: 'Hà Nội', movie: 'b', date: dateKey(D1), showtime: 's1' })
+  assert.deepEqual(selectionOf(view), { city: 'Hà Nội', cinema: null, movie: 'b', date: dateKey(D1), showtime: 's1' })
+  const one = resolve(data, { city: 'Hà Nội', cinema: 'c1', movie: 'b' })
+  assert.equal(selectionOf(one).cinema, 'c1')
 })
 
 test('không có suất nào thì mọi thứ rỗng', () => {
   assert.deepEqual(resolve([]), {
     cities: [],
     city: null,
+    cinemaOptions: [],
+    cinema: null,
     movies: [],
     movie: null,
     dates: [],
