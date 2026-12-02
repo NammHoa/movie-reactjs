@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import api from '../../api/axios'
+import DayStrip from '../../components/DayStrip'
 import MovieInfo from '../../components/MovieInfo'
 import MovieReviews from '../../components/MovieReviews'
 import TrailerHero from '../../components/TrailerHero'
-import { dateKey, dayLabel, formatPrice, formatTime } from '../../lib/movie'
+import { dateKey, formatPrice, formatTime } from '../../lib/movie'
 
 export default function MovieDetail() {
   const { id } = useParams()
@@ -85,18 +86,8 @@ export default function MovieDetail() {
             <p className="rounded-lg bg-white p-6 text-gray-500 shadow-sm">Hiện chưa có suất chiếu nào cho phim này.</p>
           ) : (
             <>
-              <div className="mb-5 flex flex-wrap gap-2">
-                {days.map((d) => (
-                  <button
-                    key={d}
-                    onClick={() => setDay(d)}
-                    className={`rounded px-4 py-2 text-sm font-semibold transition ${
-                      d === selected ? 'bg-brand text-white' : 'bg-white text-gray-700 shadow-sm hover:text-brand'
-                    }`}
-                  >
-                    {dayLabel(d)}
-                  </button>
-                ))}
+              <div className="mb-5">
+                <DayStrip days={days} value={selected} onChange={setDay} />
               </div>
               <div className="space-y-4">
                 {Object.values(byCinema).map(({ cinema, items }) => (

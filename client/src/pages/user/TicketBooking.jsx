@@ -2,10 +2,11 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import api from '../../api/axios'
 import BookingSteps from '../../components/BookingSteps'
+import DayStrip from '../../components/DayStrip'
 import TicketSummary from '../../components/TicketSummary'
 import { Poster } from '../../components/MovieCard'
 import PickerSection from '../../components/PickerSection'
-import { dayLabel, formatPrice, formatTime } from '../../lib/movie'
+import { formatPrice, formatTime } from '../../lib/movie'
 import { choose, resolve, selectionOf } from '../../lib/ticketPicker'
 
 const option = (on) =>
@@ -119,13 +120,7 @@ export default function TicketBooking() {
                 disabled={!view.movie}
                 onToggle={() => toggle('showtime')}
               >
-                <div className="flex flex-wrap gap-2">
-                  {view.dates.map((d) => (
-                    <button key={d} type="button" aria-pressed={d === view.date} onClick={() => pick('date', d)} className={option(d === view.date)}>
-                      {dayLabel(d)}
-                    </button>
-                  ))}
-                </div>
+                <DayStrip days={view.dates} value={view.date} onChange={(d) => pick('date', d)} />
                 <div className="mt-4 space-y-4">
                   {view.cinemas.map(({ cinema, showtimes }) => (
                     <div key={cinema._id}>
