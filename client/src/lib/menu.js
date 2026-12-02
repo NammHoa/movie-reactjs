@@ -1,7 +1,7 @@
 import { TALK_TABS, statusFromSearch } from './movieTalk.js'
 
 // "Mua vé" là nút riêng trên header, không nằm trong danh sách menu
-export const TICKET = { label: 'Mua vé', to: '/#movie-list' }
+export const TICKET = { label: 'Mua vé', to: '/booking' }
 
 const talkPath = (tab) => `/movie-talk${tab.search}`
 
@@ -17,11 +17,12 @@ export const MENU = [
 ]
 
 // Mục cần tô ứng với trang đang xem (trả về `to` của mục đó, hoặc null).
-// So theo từng đoạn đường dẫn để "/newsletter" không bị tính là "/news"
+// So theo từng đoạn đường dẫn để "/newsletter" không bị tính là "/news".
+// "Mua vé" chỉ tô ở đúng /booking: /booking/:id là trang chọn ghế, chưa thuộc bước này
 export function activeMenu(pathname) {
-  const section = pathname.split('/')[1] ?? ''
-  const item = [TICKET, ...MENU].find((m) => m.to.split('#')[0].split('/')[1] === section)
-  return item?.to ?? null
+  if (pathname.replace(/\/+$/, '') === TICKET.to) return TICKET.to
+  const section = pathname.split('/')[1]
+  return MENU.find((m) => m.to.split('/')[1] === section)?.to ?? null
 }
 
 // Tab của trang Phim đang mở (trả về `to` của mục con đó), trang khác thì null

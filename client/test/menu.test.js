@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { MENU, TICKET, activeMenu, activeTab } from '../src/lib/menu.js'
 
 test('nút Mua vé tách khỏi 6 mục menu', () => {
-  assert.deepEqual([TICKET.label, TICKET.to], ['Mua vé', '/#movie-list'])
+  assert.deepEqual([TICKET.label, TICKET.to], ['Mua vé', '/booking'])
   assert.deepEqual(MENU.map((m) => [m.label, m.to]), [
     ['Phim', '/movie-talk'],
     ['Rạp chiếu phim', '/cinemas'],
@@ -35,7 +35,9 @@ test('4 mục chưa làm', () => {
 })
 
 test('tô mục của trang đang xem', () => {
-  assert.equal(activeMenu('/'), '/#movie-list')
+  assert.equal(activeMenu('/'), null)
+  assert.equal(activeMenu('/booking'), '/booking')
+  assert.equal(activeMenu('/booking/'), '/booking')
   assert.equal(activeMenu('/cinemas'), '/cinemas')
   assert.equal(activeMenu('/cinemas/abc123'), '/cinemas')
   assert.equal(activeMenu('/news'), '/news')
@@ -43,7 +45,7 @@ test('tô mục của trang đang xem', () => {
 })
 
 test('trang không thuộc mục nào thì không tô', () => {
-  for (const path of ['/movies/abc', '/movie', '/newsletter', '/booking/1', '/login', '/profile', '/my-tickets', '/admin', '/admin/cinemas']) {
+  for (const path of ['/movies/abc', '/movie', '/newsletter', '/booking/1', '/bookings', '/login', '/profile', '/my-tickets', '/admin', '/admin/cinemas']) {
     assert.equal(activeMenu(path), null, path)
   }
 })
