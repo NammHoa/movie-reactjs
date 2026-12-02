@@ -91,7 +91,7 @@ const data = [
 ### Task 2: The `/booking` page
 
 **Files:**
-- Create: `client/src/pages/user/TicketBooking.jsx`, `client/src/components/BookingSteps.jsx`, `client/src/components/PickerSection.jsx`, `client/src/components/BookingSummary.jsx`
+- Create: `client/src/pages/user/TicketBooking.jsx`, `client/src/components/BookingSteps.jsx`, `client/src/components/PickerSection.jsx`, `client/src/components/TicketSummary.jsx`
 - Modify: `client/src/App.jsx` (route `/booking` placed before `/booking/:id`)
 
 **Interfaces:**
@@ -99,16 +99,16 @@ const data = [
 - Produces:
   - `BookingSteps()` — `<ol aria-label="Các bước mua vé">`: "Chọn phim / Rạp / Suất" (`aria-current="step"`, brand colour, brand underline), then "Chọn ghế", "Chọn thức ăn", "Thanh toán", "Xác nhận" in gray. Its own wrapper has `overflow-x-auto`; labels `whitespace-nowrap`.
   - `PickerSection({ title, summary, open, disabled, onToggle, children })` — white card; header is a `button` (`aria-expanded`, min height 48px) showing `title` and, when closed, `summary` (string); children render only when `open`. A `disabled` section cannot be opened.
-  - `BookingSummary({ movie, showtime, onBack, onNext })` — `movie` is a `movies` entry or `null`, `showtime` as in `view.showtime` or `null`. Poster, title, `showtime.room.cinema.name`, `formatTime` + day label, `showtime.room.name`; a dashed line, then "Giá vé từ" with `formatPrice(showtime.price)`; `—` for whatever is missing. Buttons "Quay lại" (`onBack`) and "Tiếp tục" (`onNext`, disabled without `showtime`).
+  - `TicketSummary({ movie, showtime, onBack, onNext })` — `movie` is a `movies` entry or `null`, `showtime` as in `view.showtime` or `null`. Poster, title, `showtime.room.cinema.name`, `formatTime` + day label, `showtime.room.name`; a dashed line, then "Giá vé từ" with `formatPrice(showtime.price)`; `—` for whatever is missing. Buttons "Quay lại" (`onBack`) and "Tiếp tục" (`onNext`, disabled without `showtime`).
 
-- [ ] **Step 1: Components.** Build `BookingSteps`, `PickerSection` and `BookingSummary` per the Interfaces block. Mobile first: summary buttons each `h-11`; use brand red `bg-brand` for the primary "Tiếp tục" and `text-brand` for "Quay lại"; summary card has a `border-t-4 border-brand`.
+- [ ] **Step 1: Components.** Build `BookingSteps`, `PickerSection` and `TicketSummary` per the Interfaces block. Mobile first: summary buttons each `h-11`; use brand red `bg-brand` for the primary "Tiếp tục" and `text-brand` for "Quay lại"; summary card has a `border-t-4 border-brand`.
 
 - [ ] **Step 2: Page `TicketBooking.jsx`.**
   - Load `api.get('/showtimes')` once (cancel flag on unmount); `status` is `loading | ok | error`. Messages: "Đang tải suất chiếu...", red "Không thể tải suất chiếu", and, when the list is empty, "Hiện chưa có suất chiếu nào." with a `Link` "← Về trang chủ".
   - Selection lives in `useSearchParams` (`city`, `movie`, `date`, `showtime`): `view = resolve(showtimes, Object.fromEntries(params))`. Changing anything calls `setParams(new URLSearchParams(Object.entries(choose(selectionOf(view), key, value)).filter(([, v]) => v)), { replace: true })`.
   - Which section is open is `useState`: initially `'showtime'` when the URL had a `movie`, else `'city'`; choosing a city opens `'movie'`, choosing a movie opens `'showtime'`; clicking a header opens it (clicking the open one closes it).
   - Sections, in order: **Chọn vị trí** (summary `view.city`; buttons for `view.cities`, selected one `bg-brand text-white`, others `border`), **Chọn phim** (summary movie title or "Chưa chọn"; disabled without `view.city`; grid of `view.movies`, each a button with `Poster` and a title that wraps, selected one with a brand ring), **Chọn suất** (summary "`cinema name` · `time`" or "Chưa chọn"; disabled without `view.movie`; a row of date buttons from `view.dates` with `dayLabel`; below, per `view.cinemas` entry: cinema name, address, and its times as buttons showing `formatTime`, `room.name` and `formatPrice`; selected time `bg-brand text-white`). All option buttons `min-h-10`, wrapping, `aria-pressed`.
-  - Layout: sr-only `<h1>Mua vé</h1>`, `BookingSteps`, then `mx-auto max-w-6xl px-4 py-6`, a grid `lg:grid-cols-[minmax(0,1fr)_320px]` with `gap-6`, sections stacked on the left, `BookingSummary` on the right (below the sections under `lg`, `lg:sticky lg:top-4`).
+  - Layout: sr-only `<h1>Mua vé</h1>`, `BookingSteps`, then `mx-auto max-w-6xl px-4 py-6`, a grid `lg:grid-cols-[minmax(0,1fr)_320px]` with `gap-6`, sections stacked on the left, `TicketSummary` on the right (below the sections under `lg`, `lg:sticky lg:top-4`).
   - `onNext` navigates to `/booking/${view.showtime._id}`; `onBack` calls `navigate(-1)` when `window.history.state?.idx > 0`, else navigates to `/`.
 
 - [ ] **Step 3: Route.** In `App.jsx` import `TicketBooking` and add `<Route path="/booking" element={<TicketBooking />} />` before the `/booking/:id` route.
