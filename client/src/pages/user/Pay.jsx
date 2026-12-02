@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import api from '../../api/axios'
+import BookingSteps from '../../components/BookingSteps'
 import BookingSummary from '../../components/BookingSummary'
 import Countdown from '../../components/Countdown'
 import PayButton from '../../components/PayButton'
@@ -64,6 +65,8 @@ export default function Pay() {
   const mock = payment.provider === 'mock'
 
   return (
+    <>
+    <BookingSteps current={3} />
     <div className="mx-auto max-w-lg px-4 py-10">
       <div className="overflow-hidden rounded-lg bg-white shadow">
         <div className="flex items-center justify-between bg-[#231f20] px-6 py-4 text-white">
@@ -125,5 +128,6 @@ export default function Pay() {
         </div>
       </div>
     </div>
+    </>
   )
 }

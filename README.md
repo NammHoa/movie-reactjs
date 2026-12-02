@@ -13,7 +13,7 @@ Xây dựng bằng **React + Express + MongoDB**, chạy thật trên Vercel, Re
 **Khách hàng**
 - Đăng ký, đăng nhập bằng số điện thoại hoặc email (tài khoản chi nhánh đăng nhập bằng tên đăng nhập); phiên đăng nhập tự gia hạn (access token ngắn hạn + refresh token xoay vòng).
 - Trang chủ: banner phim nổi bật (khách tự bấm hoặc vuốt, không tự trượt), bảng Box Office 7 phim bán nhiều vé nhất trong 7 ngày gần nhất, hàng poster phim đang chiếu (rê chuột hoặc chạm vào poster để đặt vé hay xem chi tiết).
-- Trang mua vé `/booking`: chọn thành phố, phim và suất chiếu rồi sang trang chọn ghế.
+- Luồng mua vé có năm bước (phim/rạp/suất, ghế, thức ăn, thanh toán, xác nhận) trên cùng một thanh bước; ghế chỉ được giữ khi bấm "Thanh toán".
 - Menu một hàng: nút "Mua vé" (dẫn tới trang mua vé), sáu mục ("Phim" xổ xuống hai tab) và menu tài khoản; điện thoại và máy tính bảng dùng nút ba gạch. Tin mới & Ưu đãi, Shop, De Coin, Quảng cáo & Thuê rạp đang được phát triển.
 - Trang Phim: banner phim nổi bật tự trượt (có nút tạm dừng), hai tab phim đang chiếu (đánh số theo Box Office) và sắp chiếu.
 - Trang chi tiết phim: trailer ở đầu trang, nhãn độ tuổi, thông tin phim (quốc gia, định dạng, ngày khởi chiếu...), lịch chiếu theo ngày và rạp.
