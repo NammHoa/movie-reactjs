@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import api from '../../api/axios'
+import DayStrip from '../../components/DayStrip'
 import { Poster } from '../../components/MovieCard'
-import { dayLabel, formatPrice, formatRating, formatTime } from '../../lib/movie'
+import { formatPrice, formatRating, formatTime } from '../../lib/movie'
 
 const LOW_SEATS = 5
 
@@ -77,19 +78,8 @@ export default function CinemaSchedule() {
         <p className="mt-6 rounded-lg bg-white p-6 text-gray-500 shadow-sm">Rạp này chưa có lịch chiếu.</p>
       ) : (
         <>
-          <div className="-mx-4 mt-6 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:px-0">
-            {dates.map((d) => (
-              <button
-                key={d}
-                onClick={() => setParams({ date: d })}
-                aria-pressed={d === date}
-                className={`h-10 shrink-0 whitespace-nowrap rounded px-4 text-sm font-semibold transition ${
-                  d === date ? 'bg-brand text-white' : 'bg-white text-gray-700 shadow-sm hover:text-brand'
-                }`}
-              >
-                {dayLabel(d)}
-              </button>
-            ))}
+          <div className="mt-6">
+            <DayStrip days={dates} value={date} onChange={(d) => setParams({ date: d })} />
           </div>
 
           <div className={`mt-4 space-y-4 transition-opacity ${loading ? 'opacity-60' : ''}`}>

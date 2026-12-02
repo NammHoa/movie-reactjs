@@ -26,7 +26,7 @@ Hiện nút ngày được viết riêng ở ba nơi, mỗi nơi một kiểu m�
 `DayStrip({ days, value, onChange })`: `days` là danh sách khoá ngày `YYYY-MM-DD` đã sắp tăng dần, `value` là khoá đang chọn, `onChange(key)` khi bấm một thẻ. Trang nào đang tự lo logic chọn ngày (mặc định ngày đầu, giá trị lạ về ngày đầu...) thì giữ nguyên; component chỉ vẽ và báo lựa chọn.
 
 - **Thẻ.** Hai dòng: thứ (đầy đủ, "Thứ Hai" đến "Chủ Nhật") và "dd/mm". Cao ít nhất 56px, rộng ít nhất 72px, không xuống dòng. Đang chọn: nền đỏ, chữ trắng. Chưa chọn: nền trắng, viền xám nhạt, rê chuột chữ đỏ. Mỗi thẻ là nút có `aria-pressed`.
-- **Hàng.** Cuộn ngang, chặn ở thẻ gần nhất khi vuốt (scroll snap), ẩn thanh cuộn. Không làm trang cuộn ngang.
+- **Hàng.** Cuộn ngang, ẩn thanh cuộn. Không làm trang cuộn ngang. **[Mình quyết]** Không dùng scroll snap: thử trên trình duyệt thấy snap kéo ngược lượt lướt mượt của mũi tên về vị trí cũ nên bấm mũi tên không nhúc nhích.
 - **Mũi tên.** Hai nút `‹` (nhãn "Ngày trước") và `›` ("Ngày sau") ở hai đầu hàng, từ 640px trở lên. Chỉ hiện khi phía đó còn ngày bị khuất; bấm thì lướt khoảng 80% bề rộng khung.
 - **Thẻ đang chọn** tự cuộn vào tầm nhìn khi mở trang và khi đổi ngày.
 - **[Mình quyết]** Điện thoại (dưới 640px): vuốt ngang, ẩn mũi tên.
