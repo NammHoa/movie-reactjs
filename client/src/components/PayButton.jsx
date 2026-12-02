@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import api from '../api/axios'
 import { errorMessage } from '../lib/errors'
+import { createPayment, openGateway } from '../lib/payment'
 
 export default function PayButton({ bookingId, children = 'Thanh toán', className = 'h-12 w-full' }) {
   const navigate = useNavigate()
@@ -19,10 +19,7 @@ export default function PayButton({ bookingId, children = 'Thanh toán', classNa
     setBusy(true)
     setError('')
     try {
-      const { data } = await api.post('/payments', { booking: bookingId })
-      // Cổng thật (VNPay) trả địa chỉ tuyệt đối ở trang khác; cổng giả lập trả đường dẫn nội bộ
-      if (/^https?:\/\//.test(data.paymentUrl)) window.location.assign(data.paymentUrl)
-      else navigate(data.paymentUrl)
+      openGateway(await createPayment(bookingId), navigate)
     } catch (err) {
       setError(errorMessage(err, 'Không thể tạo thanh toán, vui lòng thử lại'))
       setBusy(false)

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
+import BookingSteps from '../../components/BookingSteps'
 import BookingSummary from '../../components/BookingSummary'
 import Countdown from '../../components/Countdown'
 import PayButton from '../../components/PayButton'
@@ -54,6 +55,8 @@ export default function PaymentResult() {
       : failMessage(payment.failReason))
 
   return (
+    <>
+    <BookingSteps current={4} />
     <div className="mx-auto max-w-lg px-4 py-10">
       <div className="overflow-hidden rounded-lg bg-white shadow">
         <div className={`${header.bg} px-6 py-5 text-center text-white`}>
@@ -112,5 +115,6 @@ export default function PaymentResult() {
         </div>
       </div>
     </div>
+    </>
   )
 }

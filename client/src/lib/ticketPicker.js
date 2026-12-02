@@ -5,7 +5,7 @@ export const NO_CITY = 'Khác'
 const KEYS = ['city', 'movie', 'date', 'showtime']
 const byVi = (a, b) => a.localeCompare(b, 'vi')
 
-const cityOf = (s) => s.room.cinema.city?.trim() || NO_CITY
+export const cityOf = (s) => s.room.cinema.city?.trim() || NO_CITY
 
 // Chia suất chiếu thành từng cấp (thành phố → phim → ngày → rạp) và đối chiếu lựa chọn lấy từ địa chỉ trang:
 // giá trị không còn khớp với dữ liệu thì bị bỏ qua chứ không báo lỗi

@@ -7,6 +7,18 @@ export async function loadPayment(id) {
   return { payment, booking }
 }
 
+// Tạo giao dịch cho đơn và trả về địa chỉ cổng thanh toán
+export async function createPayment(bookingId) {
+  const { data } = await api.post('/payments', { booking: bookingId })
+  return data.paymentUrl
+}
+
+// Cổng thật (VNPay) trả địa chỉ tuyệt đối ở trang khác; cổng giả lập trả đường dẫn nội bộ
+export function openGateway(url, navigate) {
+  if (/^https?:\/\//.test(url)) window.location.assign(url)
+  else navigate(url)
+}
+
 // Lý do giao dịch thất bại: mã VNPay có dạng "vnpay_<mã>" (xem bảng mã vnp_ResponseCode của VNPay)
 const FAIL_MESSAGES = {
   vnpay_24: 'Bạn đã hủy giao dịch tại VNPay.',

@@ -20,8 +20,11 @@ import Refunds from './pages/admin/Refunds'
 import MovieDetail from './pages/user/MovieDetail'
 import CinemaList from './pages/user/Cinemas'
 import CinemaSchedule from './pages/user/CinemaSchedule'
-import Booking from './pages/user/Booking'
 import TicketBooking from './pages/user/TicketBooking'
+import BookingFlow from './pages/user/booking/BookingFlow'
+import SeatStep from './pages/user/booking/SeatStep'
+import FoodStep from './pages/user/booking/FoodStep'
+import PaymentStep from './pages/user/booking/PaymentStep'
 import MyTickets from './pages/user/MyTickets'
 import Pay from './pages/user/Pay'
 import Ticket from './pages/user/Ticket'
@@ -50,7 +53,11 @@ export default function App() {
         <Route path="/cinemas" element={<CinemaList />} />
         <Route path="/cinemas/:id" element={<CinemaSchedule />} />
         <Route path="/booking" element={<TicketBooking />} />
-        <Route path="/booking/:id" element={<Booking />} />
+        <Route path="/booking/:id" element={<BookingFlow />}>
+          <Route index element={<SeatStep />} />
+          <Route path="food" element={<FoodStep />} />
+          <Route path="payment" element={<PaymentStep />} />
+        </Route>
         <Route
           path="/my-tickets"
           element={
