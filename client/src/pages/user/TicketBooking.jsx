@@ -32,14 +32,17 @@ export default function TicketBooking() {
 
   const view = resolve(state.showtimes, Object.fromEntries(params))
   const movie = view.movies.find((m) => m._id === view.movie) ?? null
+  const hasCinemaStep = view.cinemaOptions.length > 1
   // Địa chỉ có sẵn phim nhưng phim đó không còn suất: không có gì để mở ở mục "Chọn suất"
-  const shown = open === 'showtime' && !view.movie ? 'city' : open
+  let shown = open === 'showtime' && !view.movie ? 'city' : open
+  if (shown === 'cinema' && !hasCinemaStep) shown = 'movie'
   const toggle = (key) => setOpen((cur) => (cur === key ? null : key))
 
   const pick = (key, value) => {
     const next = choose(selectionOf(view), key, value)
     setParams(new URLSearchParams(Object.entries(next).filter(([, v]) => v)), { replace: true })
-    if (key === 'city') setOpen('movie')
+    if (key === 'city') setOpen(resolve(state.showtimes, next).cinemaOptions.length > 1 ? 'cinema' : 'movie')
+    if (key === 'cinema') setOpen('movie')
     if (key === 'movie') setOpen('showtime')
   }
 
@@ -71,6 +74,26 @@ export default function TicketBooking() {
                   ))}
                 </div>
               </PickerSection>
+
+              {hasCinemaStep && (
+                <PickerSection
+                  title="Chọn rạp"
+                  summary={view.cinemaOptions.find((c) => c._id === view.cinema)?.name ?? 'Tất cả rạp'}
+                  open={shown === 'cinema'}
+                  onToggle={() => toggle('cinema')}
+                >
+                  <div className="flex flex-wrap gap-2">
+                    <button type="button" aria-pressed={view.cinema === null} onClick={() => pick('cinema', null)} className={option(view.cinema === null)}>
+                      Tất cả rạp
+                    </button>
+                    {view.cinemaOptions.map((c) => (
+                      <button key={c._id} type="button" aria-pressed={c._id === view.cinema} onClick={() => pick('cinema', c._id)} className={`${option(c._id === view.cinema)} break-words text-left`}>
+                        {c.name}
+                      </button>
+                    ))}
+                  </div>
+                </PickerSection>
+              )}
 
               <PickerSection title="Chọn phim" summary={movie?.title ?? 'Chưa chọn'} open={shown === 'movie'} onToggle={() => toggle('movie')}>
                 <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-5">
