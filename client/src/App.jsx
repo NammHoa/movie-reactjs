@@ -21,6 +21,7 @@ import MovieDetail from './pages/user/MovieDetail'
 import CinemaList from './pages/user/Cinemas'
 import CinemaSchedule from './pages/user/CinemaSchedule'
 import Booking from './pages/user/Booking'
+import TicketBooking from './pages/user/TicketBooking'
 import MyTickets from './pages/user/MyTickets'
 import Pay from './pages/user/Pay'
 import Ticket from './pages/user/Ticket'
@@ -48,6 +49,7 @@ export default function App() {
         <Route path="/movies/:id" element={<MovieDetail />} />
         <Route path="/cinemas" element={<CinemaList />} />
         <Route path="/cinemas/:id" element={<CinemaSchedule />} />
+        <Route path="/booking" element={<TicketBooking />} />
         <Route path="/booking/:id" element={<Booking />} />
         <Route
           path="/my-tickets"
