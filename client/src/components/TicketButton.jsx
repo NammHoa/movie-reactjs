@@ -13,7 +13,7 @@ export default function TicketButton({ active, className = '' }) {
     <Link
       to={TICKET.to}
       aria-current={active ? 'page' : undefined}
-      className={`relative flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap bg-brand px-4 text-[13px] font-bold text-white transition-colors hover:bg-brand-dark xl:px-5 xl:text-sm ${notches} ${className}`}
+      className={`relative flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap bg-brand px-3 text-[13px] min-[375px]:px-4 font-bold text-white transition-colors hover:bg-brand-dark xl:px-5 xl:text-sm ${notches} ${className}`}
     >
       <Icon d={STAR} className="h-4 w-4 fill-current" />
       {TICKET.label}

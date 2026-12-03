@@ -129,7 +129,7 @@ function ResultCard({ ticket, onCheckIn, onDeliver, onNext, busy, error }) {
           </button>
         )}
         {booking && pickup && <Pickup booking={booking} pickup={pickup} onDeliver={onDeliver} busy={busy} />}
-        <button onClick={onNext} className={`h-12 w-full rounded-lg font-bold ${pending ? 'border border-gray-300 text-gray-700 hover:bg-gray-50' : 'bg-[#231f20] text-[#e3d9a5] hover:bg-black'}`}>
+        <button onClick={onNext} className={`h-12 w-full rounded-lg font-bold ${pending ? 'border border-gray-300 text-gray-700 hover:bg-gray-50' : 'bg-ink text-mist hover:bg-black'}`}>
           Kiểm tra vé khác
         </button>
       </div>
@@ -298,7 +298,7 @@ export default function Checkin() {
                 spellCheck={false}
                 className={`${inputCls} h-12 font-mono text-base tracking-widest`}
               />
-              <button disabled={!manual.trim() || busy} className="h-12 shrink-0 rounded-lg bg-[#231f20] px-5 font-bold text-[#e3d9a5] hover:bg-black disabled:opacity-50">
+              <button disabled={!manual.trim() || busy} className="h-12 shrink-0 rounded-lg bg-ink px-5 font-bold text-mist hover:bg-black disabled:opacity-50">
                 {busy ? '...' : 'Kiểm tra'}
               </button>
             </div>

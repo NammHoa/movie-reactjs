@@ -75,7 +75,7 @@ export default function MovieDetail() {
 
         {movie.description && (
           <section className="mt-10">
-            <h2 className="mb-3 text-2xl font-bold text-[#231f20]">Tóm tắt</h2>
+            <h2 className="mb-3 text-2xl font-bold text-ink">Tóm tắt</h2>
             <p className="whitespace-pre-line break-words leading-relaxed text-gray-600">{movie.description}</p>
           </section>
         )}

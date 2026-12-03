@@ -7,7 +7,7 @@ export default function BoxOffice({ items, onBuy }) {
 
   return (
     <section aria-labelledby="box-office-title" className="overflow-hidden rounded-lg bg-white shadow-sm">
-      <h2 id="box-office-title" className="bg-[#231f20] px-4 py-3 text-center text-lg font-extrabold tracking-widest text-[#e3d9a5]">
+      <h2 id="box-office-title" className="bg-ink px-4 py-3 text-center text-lg font-extrabold tracking-widest text-mist">
         BOX OFFICE
       </h2>
       <ol className="divide-y divide-gray-100">

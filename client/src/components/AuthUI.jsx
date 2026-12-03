@@ -4,7 +4,7 @@ import { formatCountdown } from '../lib/errors'
 // Khung nền kem + thẻ trắng bo góc
 export function AuthShell({ children }) {
   return (
-    <div className="flex min-h-[calc(100vh-61px)] items-start justify-center bg-[#f8f5ea] px-4 py-10 sm:items-center">
+    <div className="flex min-h-[calc(100vh-61px)] items-start justify-center bg-tint px-4 py-10 sm:items-center">
       <div className="w-full max-w-md rounded-3xl bg-white p-8 shadow-sm">{children}</div>
     </div>
   )
@@ -115,7 +115,7 @@ export function RadioGroup({ label, name, value, onChange, options }) {
               onChange={() => onChange(o.value)}
               className="peer sr-only"
             />
-            <span className="flex h-6 w-6 items-center justify-center rounded-full border border-[#a8975a] text-transparent transition peer-checked:border-gray-900 peer-checked:bg-gray-900 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-gray-400">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full border border-gray-400 text-transparent transition peer-checked:border-gray-900 peer-checked:bg-gray-900 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-gray-400">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M5 12l5 5L20 7" />
               </svg>
@@ -155,7 +155,7 @@ export function PrimaryButton({ loading, disabled, children, ...props }) {
       disabled={off}
       {...props}
       className={`h-14 w-full rounded-xl text-lg font-bold transition ${
-        off ? 'cursor-not-allowed bg-gray-200 text-gray-500' : 'bg-[#231f20] text-[#e3d9a5] hover:bg-black'
+        off ? 'cursor-not-allowed bg-gray-200 text-gray-500' : 'bg-ink text-mist hover:bg-black'
       }`}
     >
       {loading ? 'Đang xử lý...' : children}

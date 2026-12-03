@@ -19,7 +19,7 @@ export default function RateLimitToast() {
 
   if (!message) return null
   return (
-    <div role="alert" className="fixed inset-x-4 bottom-4 z-50 mx-auto flex max-w-md items-start gap-3 rounded-lg bg-[#231f20] px-4 py-3 text-sm text-white shadow-lg">
+    <div role="alert" className="fixed inset-x-4 bottom-4 z-50 mx-auto flex max-w-md items-start gap-3 rounded-lg bg-ink px-4 py-3 text-sm text-white shadow-lg">
       <p className="flex-1">{message}</p>
       <button onClick={() => setMessage('')} aria-label="Đóng thông báo" className="-m-2 shrink-0 p-2 text-lg leading-none text-gray-300 hover:text-white">
         ×

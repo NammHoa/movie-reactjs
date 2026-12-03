@@ -96,7 +96,7 @@ export default function AdminLayout() {
                   to="/profile"
                   aria-label="Hồ sơ của tôi"
                   title={user.name}
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-red-100 font-bold text-brand-dark hover:bg-red-200"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-mist-soft font-bold text-brand hover:bg-mist"
                 >
                   {initialOf(user.name)}
                 </Link>
@@ -126,7 +126,7 @@ export default function AdminLayout() {
                 <AdminIcon name="external" />
                 Trang khách
               </Link>
-              <button type="button" onClick={logout} className={`${sideItemCls} cursor-pointer text-brand hover:bg-admin-bg`}>
+              <button type="button" onClick={logout} className={`${sideItemCls} cursor-pointer text-red-600 hover:bg-admin-bg`}>
                 <AdminIcon name="logout" />
                 Đăng xuất
               </button>

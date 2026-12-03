@@ -80,7 +80,7 @@ export default function MovieInfo({ movie, rating, canBook, onBook }) {
 
       <header className="col-start-2 row-start-1 min-w-0">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-          <h1 className="break-words text-2xl font-extrabold uppercase leading-tight text-[#231f20] md:text-3xl">{movie.title}</h1>
+          <h1 className="break-words text-2xl font-extrabold uppercase leading-tight text-ink md:text-3xl">{movie.title}</h1>
           <div className="shrink-0">
             <CopyLink />
           </div>
@@ -112,7 +112,7 @@ export default function MovieInfo({ movie, rating, canBook, onBook }) {
         type="button"
         onClick={onBook}
         disabled={!canBook}
-        className="col-span-2 h-12 w-full rounded bg-[#231f20] font-bold text-[#e3d9a5] transition hover:bg-black disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-500 md:col-span-1 md:col-start-1 md:row-start-3"
+        className="col-span-2 h-12 w-full rounded bg-ink font-bold text-mist transition hover:bg-black disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-500 md:col-span-1 md:col-start-1 md:row-start-3"
       >
         {canBook ? 'Đặt vé' : 'Chưa có suất chiếu'}
       </button>

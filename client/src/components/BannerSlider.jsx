@@ -141,7 +141,7 @@ export default function BannerSlider({ items, hero = false, autoPlay = false }) 
               type="button"
               onClick={() => setPaused((p) => !p)}
               aria-label={paused ? 'Chạy banner' : 'Tạm dừng banner'}
-              className={`ml-2 flex h-7 w-7 cursor-pointer items-center justify-center ${hero ? 'text-white hover:text-[#e3d9a5]' : 'text-gray-600 hover:text-brand'}`}
+              className={`ml-2 flex h-7 w-7 cursor-pointer items-center justify-center ${hero ? 'text-white hover:text-mist' : 'text-gray-600 hover:text-brand'}`}
             >
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-4 w-4">
                 <path d={paused ? 'M7 4.5v15l13-7.5z' : 'M6 5h4v14H6zM14 5h4v14h-4z'} />
