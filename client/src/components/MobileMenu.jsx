@@ -67,7 +67,7 @@ export default function MobileMenu({ user, onLogout, active }) {
 
       {/* Neo theo header (phần tử relative). Phía trên danh sách là dải tối 5px và hàng header cao 3.5rem */}
       {open && (
-        <div id="mobile-menu" className="absolute inset-x-0 top-full z-40 flex h-[calc(100dvh-3.5rem-5px)] flex-col overflow-y-auto overscroll-contain border-t-2 border-[#ddd3b5] bg-white">
+        <div id="mobile-menu" className="absolute inset-x-0 top-full z-40 flex h-[calc(100dvh-3.5rem-5px)] flex-col overflow-y-auto overscroll-contain border-t-2 border-mist-soft bg-white">
           <nav aria-label="Menu chính" className="flex shrink-0 flex-col">
             {MENU.map((m) => (
               <Link
@@ -89,7 +89,7 @@ export default function MobileMenu({ user, onLogout, active }) {
                 {isStaff(user) && <Link to="/admin" className={rowCls}>Quản trị</Link>}
                 <Link to="/my-tickets" className={rowCls}>Vé của tôi</Link>
                 <Link to="/profile" className={rowCls}>Hồ sơ</Link>
-                <button type="button" onClick={logout} className={`${rowCls} cursor-pointer text-left text-brand`}>
+                <button type="button" onClick={logout} className={`${rowCls} cursor-pointer text-left text-red-600`}>
                   Đăng xuất
                 </button>
               </>

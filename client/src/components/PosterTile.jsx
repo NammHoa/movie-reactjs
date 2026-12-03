@@ -8,7 +8,7 @@ const hiddenCls =
 const shownCls = 'pointer-events-auto opacity-100'
 
 const actionCls =
-  'flex min-h-12 w-full max-w-44 items-center justify-center border border-[#c9bd8a] px-2 text-base font-bold text-[#e3d9a5] transition hover:bg-[#e3d9a5] hover:text-[#231f20] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e3d9a5]'
+  'flex min-h-12 w-full max-w-44 items-center justify-center border border-mist/60 px-2 text-base font-bold text-mist transition hover:bg-mist hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mist'
 
 // Thẻ chỉ có poster: rê chuột, chạm hoặc dùng phím Tab thì hiện hai nút
 export default function PosterTile({ movie, active, onActivate, onDeactivate }) {

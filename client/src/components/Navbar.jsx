@@ -21,7 +21,7 @@ export default function Navbar() {
 
   return (
     // Khi menu điện thoại mở thì ghim header: nếu trang tự cuộn (ví dụ "Mua vé" tải chậm), nút đóng và danh sách vẫn ở nguyên
-    <header className="relative border-b border-t-[5px] border-b-gray-200 border-t-[#231f20] bg-white shadow-sm has-[#mobile-menu]:sticky has-[#mobile-menu]:top-0 has-[#mobile-menu]:z-40">
+    <header className="relative border-b border-t-[5px] border-b-gray-200 border-t-ink bg-white shadow-sm has-[#mobile-menu]:sticky has-[#mobile-menu]:top-0 has-[#mobile-menu]:z-40">
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-4 px-4 lg:h-[4.5rem] lg:gap-3 xl:gap-4">
         <Link to="/" aria-label="Denim Cinema" className="flex shrink-0 flex-col py-1 text-lg font-extrabold uppercase leading-none tracking-tight text-brand xl:text-xl">
           <span>Denim</span>
@@ -69,7 +69,7 @@ export default function Navbar() {
               <Link to="/profile" className={`${dropItem} text-gray-700`}>Hồ sơ của tôi</Link>
               <Link to="/my-tickets" className={`${dropItem} text-gray-700`}>Vé của tôi</Link>
               {isStaff(user) && <Link to="/admin" className={`${dropItem} text-gray-700`}>Quản trị</Link>}
-              <button type="button" onClick={logout} className={`${dropItem} border-t border-gray-100 text-brand`}>
+              <button type="button" onClick={logout} className={`${dropItem} border-t border-gray-100 text-red-600`}>
                 Đăng xuất
               </button>
             </HeaderDropdown>

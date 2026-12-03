@@ -24,8 +24,8 @@ export default function TrailerHero({ movie }) {
 
   return (
     <section>
-      {title && <p className="bg-[#ddd3b5] px-4 py-3 text-center text-sm font-semibold tracking-wide text-gray-900">{title}</p>}
-      <div className="bg-[#231f20] sm:px-4 sm:py-8">
+      {title && <p className="bg-mist-soft px-4 py-3 text-center text-sm font-semibold tracking-wide text-gray-900">{title}</p>}
+      <div className="bg-ink sm:px-4 sm:py-8">
         <div className="relative mx-auto aspect-video w-full max-w-5xl overflow-hidden bg-black">
           {playing ? (
             <TrailerPlayer source={source} url={movie.trailer} title={movie.title} />

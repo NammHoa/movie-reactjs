@@ -74,7 +74,7 @@ export default function MovieTalk() {
               replace
               aria-current={t.status === status ? 'page' : undefined}
               className={`flex h-14 flex-1 items-center justify-center px-2 text-center text-sm transition sm:max-w-56 sm:text-lg ${
-                t.status === status ? 'bg-[#231f20] font-bold text-[#e3d9a5]' : 'bg-[#efe9da] font-semibold text-[#6b6249] hover:bg-[#e5dcc4]'
+                t.status === status ? 'bg-ink font-bold text-mist' : 'bg-mist-soft font-semibold text-gray-600 hover:bg-mist'
               }`}
             >
               {t.label}
