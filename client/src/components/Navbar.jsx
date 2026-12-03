@@ -1,4 +1,5 @@
 import { Link, useLocation } from 'react-router-dom'
+import logoNavy from '../assets/logo-navy.png'
 import { useAuth } from '../context/AuthContext'
 import { MENU, TICKET, activeMenu, activeTab } from '../lib/menu'
 import { givenName, initialOf, isStaff } from '../lib/roles'
@@ -22,10 +23,9 @@ export default function Navbar() {
   return (
     // Khi menu điện thoại mở thì ghim header: nếu trang tự cuộn (ví dụ "Mua vé" tải chậm), nút đóng và danh sách vẫn ở nguyên
     <header className="relative border-b border-t-[5px] border-b-gray-200 border-t-ink bg-white shadow-sm has-[#mobile-menu]:sticky has-[#mobile-menu]:top-0 has-[#mobile-menu]:z-40">
-      <div className="mx-auto flex h-14 max-w-6xl items-center gap-4 px-4 lg:h-[4.5rem] lg:gap-3 xl:gap-4">
-        <Link to="/" aria-label="Denim Cinema" className="flex shrink-0 flex-col py-1 text-lg font-extrabold uppercase leading-none tracking-tight text-brand xl:text-xl">
-          <span>Denim</span>
-          <span className="text-gray-800">Cinema</span>
+      <div className="mx-auto flex h-14 max-w-6xl items-center gap-2 px-4 min-[375px]:gap-4 lg:h-[4.5rem] lg:gap-3 xl:gap-4">
+        <Link to="/" className="shrink-0 py-1">
+          <img src={logoNavy} alt="Denim Cinema" className="h-5 w-auto min-[375px]:h-6 lg:h-7" />
         </Link>
 
         {/* Từ lg, ml-auto ở đây và ở phần tài khoản chia đều chỗ trống, nên "Mua vé" đi liền với menu thành một cụm ở giữa */}
