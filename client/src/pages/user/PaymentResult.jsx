@@ -71,7 +71,7 @@ export default function PaymentResult() {
 
           {payment.status === 'success' && (
             <div className="space-y-3">
-              <Link to={`/tickets/${booking._id}`} className="block rounded bg-brand py-3 text-center font-bold text-white hover:bg-brand-dark">
+              <Link to={`/tickets/${booking._id}`} className="block rounded bg-cta py-3 text-center font-bold text-ink hover:bg-cta-dark">
                 Xem vé điện tử (mã QR)
               </Link>
               <div className="flex gap-3">

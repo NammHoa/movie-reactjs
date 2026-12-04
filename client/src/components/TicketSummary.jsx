@@ -30,7 +30,7 @@ export default function TicketSummary({ movie, showtime, onBack, onNext }) {
           type="button"
           onClick={onNext}
           disabled={!showtime}
-          className="h-11 flex-1 rounded bg-brand px-6 font-bold text-white transition hover:bg-brand-dark disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-500 sm:flex-none"
+          className="h-11 flex-1 rounded bg-cta px-6 font-bold text-ink transition hover:bg-cta-dark disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-500 sm:flex-none"
         >
           Tiếp tục
         </button>

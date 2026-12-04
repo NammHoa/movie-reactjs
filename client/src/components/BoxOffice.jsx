@@ -27,7 +27,7 @@ export default function BoxOffice({ items, onBuy }) {
         ))}
       </ol>
       <div className="border-t border-gray-100 p-3">
-        <button type="button" onClick={onBuy} className="h-11 w-full rounded bg-brand text-sm font-bold uppercase text-white hover:bg-brand-dark">
+        <button type="button" onClick={onBuy} className="h-11 w-full rounded bg-cta text-sm font-bold uppercase text-ink hover:bg-cta-dark">
           Mua vé ngay
         </button>
       </div>

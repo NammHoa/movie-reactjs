@@ -5,7 +5,7 @@ import { isStaff } from '../lib/roles'
 import Icon from './Icon'
 
 const rowCls = 'flex min-h-11 shrink-0 items-center justify-between gap-3 border-b border-gray-100 px-4 py-2 text-sm font-semibold uppercase'
-const loginBtn = 'flex h-11 w-full items-center justify-center rounded bg-brand text-sm font-bold uppercase text-white hover:bg-brand-dark'
+const loginBtn = 'flex h-11 w-full items-center justify-center rounded border border-brand text-sm font-bold uppercase text-brand hover:bg-tint'
 
 const BARS = 'M4 6h16M4 12h16M4 18h16'
 const CLOSE = 'M6 6l12 12M18 6L6 18'

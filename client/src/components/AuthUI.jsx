@@ -155,7 +155,7 @@ export function PrimaryButton({ loading, disabled, children, ...props }) {
       disabled={off}
       {...props}
       className={`h-14 w-full rounded-xl text-lg font-bold transition ${
-        off ? 'cursor-not-allowed bg-gray-200 text-gray-500' : 'bg-ink text-mist hover:bg-black'
+        off ? 'cursor-not-allowed bg-gray-200 text-gray-500' : 'bg-cta text-ink hover:bg-cta-dark'
       }`}
     >
       {loading ? 'Đang xử lý...' : children}

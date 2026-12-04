@@ -88,7 +88,7 @@ function TicketCard({ booking, now, onCancel, onExpire, onRefunded, busy }) {
             </PayButton>
           )}
           {booking.paymentStatus === 'paid' && (
-            <Link to={`/tickets/${booking._id}`} className="inline-flex h-9 items-center rounded bg-brand px-4 text-sm font-bold text-white transition hover:bg-brand-dark">
+            <Link to={`/tickets/${booking._id}`} className="inline-flex h-9 items-center rounded border border-brand px-4 text-sm font-bold text-brand transition hover:bg-tint">
               Xem vé điện tử
             </Link>
           )}
