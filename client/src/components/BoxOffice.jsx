@@ -7,7 +7,7 @@ export default function BoxOffice({ items, onBuy }) {
 
   return (
     <section aria-labelledby="box-office-title" className="overflow-hidden rounded-lg bg-white shadow-sm">
-      <h2 id="box-office-title" className="bg-ink px-4 py-3 text-center text-lg font-extrabold tracking-widest text-mist">
+      <h2 id="box-office-title" className="border-b border-gray-100 border-l-4 border-l-brand px-4 py-3 text-lg font-extrabold tracking-widest text-brand">
         BOX OFFICE
       </h2>
       <ol className="divide-y divide-gray-100">
@@ -27,7 +27,7 @@ export default function BoxOffice({ items, onBuy }) {
         ))}
       </ol>
       <div className="border-t border-gray-100 p-3">
-        <button type="button" onClick={onBuy} className="h-11 w-full rounded bg-brand text-sm font-bold uppercase text-white hover:bg-brand-dark">
+        <button type="button" onClick={onBuy} className="h-11 w-full rounded bg-cta text-sm font-bold uppercase text-ink hover:bg-cta-dark">
           Mua vé ngay
         </button>
       </div>

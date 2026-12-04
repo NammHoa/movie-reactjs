@@ -31,7 +31,7 @@ export default function PayButton({ bookingId, children = 'Thanh toán', classNa
       <button
         onClick={pay}
         disabled={busy}
-        className={`rounded bg-brand px-4 font-bold text-white transition hover:bg-brand-dark disabled:opacity-60 ${className}`}
+        className={`rounded bg-cta px-4 font-bold text-ink transition hover:bg-cta-dark disabled:opacity-60 ${className}`}
       >
         {busy ? 'Đang chuyển đến cổng thanh toán...' : children}
       </button>

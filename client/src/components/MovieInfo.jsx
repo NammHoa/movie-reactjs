@@ -112,7 +112,7 @@ export default function MovieInfo({ movie, rating, canBook, onBook }) {
         type="button"
         onClick={onBook}
         disabled={!canBook}
-        className="col-span-2 h-12 w-full rounded bg-ink font-bold text-mist transition hover:bg-black disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-500 md:col-span-1 md:col-start-1 md:row-start-3"
+        className="col-span-2 h-12 w-full rounded bg-cta font-bold text-ink transition hover:bg-cta-dark disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-500 md:col-span-1 md:col-start-1 md:row-start-3"
       >
         {canBook ? 'Đặt vé' : 'Chưa có suất chiếu'}
       </button>

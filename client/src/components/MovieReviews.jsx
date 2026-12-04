@@ -78,7 +78,7 @@ function ReviewForm({ initial, onSaved, onCancel, movieId }) {
       <p className="mt-1 text-right text-xs text-gray-400">{comment.length}/{MAX_COMMENT}</p>
       {error && <p role="alert" className="mt-2 rounded bg-red-50 px-3 py-2 text-sm text-red-600">{error}</p>}
       <div className="mt-3 flex flex-wrap gap-2">
-        <button disabled={saving} className="h-10 rounded bg-brand px-5 font-bold text-white transition hover:bg-brand-dark disabled:opacity-50">
+        <button disabled={saving} className="h-10 rounded border border-brand px-5 font-bold text-brand transition hover:bg-tint disabled:opacity-50">
           {saving ? 'Đang gửi...' : initial ? 'Lưu thay đổi' : 'Gửi đánh giá'}
         </button>
         {onCancel && (
