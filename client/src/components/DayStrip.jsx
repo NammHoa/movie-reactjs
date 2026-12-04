@@ -74,7 +74,7 @@ export default function DayStrip({ days, value, onChange }) {
               aria-pressed={on}
               onClick={() => onChange(d)}
               className={`flex h-14 min-w-[4.5rem] shrink-0 flex-col items-center justify-center rounded border px-3 transition ${
-                on ? 'border-brand bg-brand text-white' : 'border-gray-200 bg-white text-gray-700 hover:border-brand hover:text-brand'
+                on ? 'border-brand bg-tint text-brand ring-1 ring-inset ring-brand' : 'border-gray-200 bg-white text-gray-700 hover:border-brand hover:text-brand'
               }`}
             >
               <span className="whitespace-nowrap text-sm font-semibold">{weekday}</span>

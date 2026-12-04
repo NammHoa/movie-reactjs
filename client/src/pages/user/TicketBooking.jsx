@@ -11,7 +11,7 @@ import { choose, resolve, selectionOf } from '../../lib/ticketPicker'
 
 const option = (on) =>
   `min-h-10 rounded border px-4 py-2 text-sm font-semibold transition ${
-    on ? 'border-brand bg-brand text-white' : 'border-gray-300 bg-white text-gray-700 hover:border-brand hover:text-brand'
+    on ? 'border-brand bg-tint text-brand ring-1 ring-inset ring-brand' : 'border-gray-300 bg-white text-gray-700 hover:border-brand hover:text-brand'
   }`
 
 export default function TicketBooking() {
