@@ -87,12 +87,12 @@ export default function Ticket() {
   return (
     <div className="mx-auto max-w-sm px-4 py-8">
       <div className="overflow-hidden rounded-2xl bg-white shadow-lg">
-        <div className="flex gap-4 bg-ink p-5 text-white">
+        <div className="flex gap-4 border-b border-mist-soft bg-tint p-5 text-ink">
           <Poster src={showtime?.movie?.poster} alt="" className="h-24 w-16 shrink-0 rounded" />
           <div className="min-w-0">
-            <p className="text-xs font-semibold uppercase tracking-widest text-mist">Vé điện tử</p>
+            <p className="text-xs font-semibold uppercase tracking-widest text-brand">Vé điện tử</p>
             <h1 className="mt-1 text-xl font-bold leading-tight">{showtime?.movie?.title ?? 'Phim không còn tồn tại'}</h1>
-            <p className="mt-1 text-sm text-gray-300">{cinema ? `${cinema.name} — ${showtime.room.name}` : '—'}</p>
+            <p className="mt-1 text-sm text-gray-600">{cinema ? `${cinema.name} — ${showtime.room.name}` : '—'}</p>
           </div>
         </div>
 

@@ -22,7 +22,7 @@ export default function HotBanner() {
   return (
     <div>
       <p className="bg-mist-soft px-4 py-3 text-center text-sm font-bold tracking-wide text-gray-900">PHIM HOT TẠI RẠP</p>
-      <div className="bg-ink sm:px-4 sm:py-4">
+      <div className="bg-tint sm:px-4 sm:py-4">
         <div className="mx-auto max-w-5xl bg-black pb-1">
           <BannerSlider items={items} hero autoPlay />
         </div>

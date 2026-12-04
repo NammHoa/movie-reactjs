@@ -69,7 +69,7 @@ export default function Pay() {
     <BookingSteps current={3} />
     <div className="mx-auto max-w-lg px-4 py-10">
       <div className="overflow-hidden rounded-lg bg-white shadow">
-        <div className="flex items-center justify-between bg-ink px-6 py-4 text-white">
+        <div className="flex items-center justify-between border-b border-mist-soft bg-tint px-6 py-4 text-brand">
           <h1 className="text-lg font-bold">Cổng thanh toán</h1>
           <span className="rounded bg-amber-400 px-2 py-0.5 text-xs font-extrabold uppercase tracking-wide text-black">Sandbox</span>
         </div>
