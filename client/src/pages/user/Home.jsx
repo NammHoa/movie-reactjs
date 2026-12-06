@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom'
 import api from '../../api/axios'
 import BannerSlider from '../../components/BannerSlider'
 import BoxOffice from '../../components/BoxOffice'
+import HomeIntro from '../../components/HomeIntro'
 import PosterRow from '../../components/PosterRow'
 
 export default function Home() {
@@ -85,6 +86,8 @@ export default function Home() {
         {!loading && !error && movies.length === 0 && <p className="text-center text-gray-500">Chưa có phim đang chiếu.</p>}
         <PosterRow movies={movies} />
       </section>
+
+      <HomeIntro />
     </div>
   )
 }
